@@ -1,4 +1,4 @@
-﻿/* ============================================================
+﻿﻿/* ============================================================
    ГЕОМЕТРИЯ · 9 класс: темы (теория) и задачи с полными решениями.
    У задач с интерактивным чертежом указан figure = id из models.js.
    verify — числовые проверки через helpers движка (h).
@@ -959,4 +959,68 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(afFB * bdDC * ceEA + 1);
     }]
   });
+
+  K.push({
+    id: 'geo-o17', kind: 'geometry', topicId: 'geo-olymp', num: '№ 37',
+    title: 'Длина биссектрисы: l² = bc − mn',
+    body: 'В треугольнике \\(ABC\\) биссектриса \\(AD\\) (\\(D \\in BC\\)) делит сторону \\(BC\\) на отрезки \\(m = BD\\) и \\(n = DC\\). Докажите, что длина биссектрисы удовлетворяет \\(l_a^2 = bc - mn\\), где \\(b = AC\\), \\(c = AB\\). Проверьте на треугольнике 13-14-15.',
+    tags: ['олимпиада', 'биссектриса', 'длина'],
+    given: '\\(AD\\) — биссектриса, \\(BD = m\\), \\(DC = n\\).',
+    find: 'Доказать \\(l_a^2 = bc - mn\\).',
+    idea: 'Продлим биссектрису до пересечения с описанной окружностью и используем подобие \\(\\triangle ABD \\sim \\triangle AEC\\) плюс степень точки \\(D\\).',
+    steps: [
+      { h: '1°', text: 'Продлим \\(AD\\) до пересечения с описанной окружностью в точке \\(E\\). Тогда \\(\\triangle ABD \\sim \\triangle AEC\\) (вписанные углы): \\(\\tfrac{AB}{AE} = \\tfrac{AD}{AC} \\Rightarrow AB \\cdot AC = AD \\cdot AE\\).' },
+      { h: '2°', text: '\\(AE = AD + DE\\), причём \\(AD \\cdot DE = BD \\cdot DC = mn\\) (степень точки \\(D\\)). Значит \\(bc = AD(AD + DE) = AD^2 + mn \\Rightarrow l_a^2 = bc - mn\\). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка (13-14-15, биссектриса из \\(A\\)): \\(m = \\tfrac{13 \\cdot 15}{29}\\), \\(n = \\tfrac{13 \\cdot 14}{29}\\); \\(l_a^2 = 14 \\cdot 15 - mn = 210 - \\tfrac{13^2 \\cdot 15 \\cdot 14}{29^2} \\approx 167{,}80\\); \\(l_a \\approx 12{,}954\\) — совпадает с формулой \\(\\tfrac{2bc\\cos(A/2)}{b+c}\\) ✓.' }
+    ],
+    answer: '\\(l_a^2 = bc - mn\\)',
+    verify: [function () {
+      var m = 13 * 15 / 29, n = 13 * 14 / 29;
+      var la2 = 14 * 15 - m * n;
+      var cosA = (196 + 225 - 169) / (2 * 14 * 15);
+      var la2b = Math.pow(2 * 14 * 15 * Math.cos(Math.acos(cosA) / 2) / (14 + 15), 2);
+      return Math.abs(la2 - la2b);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o18', kind: 'geometry', topicId: 'geo-olymp', num: '№ 38',
+    title: 'Высота прямоугольного треугольника: h² = pq',
+    body: 'В прямоугольном треугольнике с катетами \\(a\\), \\(b\\) и гипотенузой \\(c\\) высота \\(h\\), опущенная на гипотенузу, делит её на отрезки \\(p\\) и \\(q\\). Докажите, что \\(h^2 = pq\\), а также \\(a^2 = cq\\) и \\(b^2 = cp\\). Проверьте на треугольнике 3-4-5.',
+    tags: ['олимпиада', 'прямоугольный треугольник', 'высота', 'подобие'],
+    given: '\\(\\angle C = 90^\\circ\\), \\(CH \\perp AB\\), \\(AH = p\\), \\(HB = q\\).',
+    find: 'Доказать \\(h^2 = pq\\), \\(a^2 = cq\\), \\(b^2 = cp\\).',
+    idea: '\\(\\triangle ACH \\sim \\triangle CBH\\) (по двум углам: общий острый угол и прямой). Отсюда пропорции.',
+    steps: [
+      { h: '1°', text: '\\(\\triangle ACH \\sim \\triangle CBH\\): \\(\\tfrac{AH}{CH} = \\tfrac{CH}{HB} \\Rightarrow CH^2 = AH \\cdot HB\\), т.е. \\(h^2 = pq\\). \\(\\blacksquare\\)' },
+      { h: '2°', text: '\\(\\triangle ABC \\sim \\triangle CBH\\): \\(\\tfrac{AB}{CB} = \\tfrac{CB}{HB} \\Rightarrow a^2 = cq\\) (и аналогично \\(b^2 = cp\\)). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка (3-4-5): \\(h = \\tfrac{3 \\cdot 4}{5} = 2{,}4\\); \\(p = \\tfrac{9}{5} = 1{,}8\\), \\(q = \\tfrac{16}{5} = 3{,}2\\); \\(h^2 = 5{,}76 = 1{,}8 \\cdot 3{,}2\\) ✓.' }
+    ],
+    answer: '\\(h^2 = pq\\), \\(a^2 = cq\\), \\(b^2 = cp\\)',
+    verify: [function () {
+      var h = 3 * 4 / 5, p = 9 / 5, q = 16 / 5;
+      return Math.abs(h * h - p * q);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o19', kind: 'geometry', topicId: 'geo-olymp', num: '№ 39',
+    title: 'Произведение отрезков пересекающихся хорд',
+    body: 'Две хорды \\(AB\\) и \\(CD\\) окружности пересекаются внутри в точке \\(P\\). Докажите, что \\(PA \\cdot PB = PC \\cdot PD\\).',
+    tags: ['олимпиада', 'хорды', 'окружность', 'степень точки'],
+    given: '\\(P = AB \\cap CD\\) — внутри окружности.',
+    find: 'Доказать \\(PA \\cdot PB = PC \\cdot PD\\).',
+    idea: '\\(\\triangle APC \\sim \\triangle DPB\\) (вписанные углы \\(\\angle CAP = \\angle BDP\\) на дуге \\(CB\\), и вертикальные при \\(P\\)).',
+    steps: [
+      { h: '1°', text: '\\(\\angle CAP = \\angle BDP\\) (опираются на дугу \\(CB\\)); \\(\\angle APC = \\angle DPB\\) (вертикальные). Значит \\(\\triangle APC \\sim \\triangle DPB\\).' },
+      { h: '2°', text: 'Из подобия: \\(\\tfrac{PA}{PD} = \\tfrac{PC}{PB} \\Rightarrow PA \\cdot PB = PC \\cdot PD\\). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка: окружность \\(x^2+y^2=25\\), хорда \\(AB\\): \\(y=0\\) (диаметр, \\(A=(-5;0)\\), \\(B=(5;0)\\)); хорда \\(CD\\): \\(x=3\\) (\\(C=(3;4)\\), \\(D=(3;-4)\\)); \\(P=(3;0)\\): \\(PA \\cdot PB = 8 \\cdot 2 = 16\\), \\(PC \\cdot PD = 4 \\cdot 4 = 16\\) ✓.' }
+    ],
+    answer: '\\(PA \\cdot PB = PC \\cdot PD\\)',
+    verify: [function () {
+      var PA = 3 - (-5), PB = 5 - 3, PC = 4 - 0, PD = 0 - (-4);
+      return Math.abs(PA * PB - PC * PD);
+    }]
+  });
 })();
+
