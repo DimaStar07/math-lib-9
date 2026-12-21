@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мат-библиотека · Алгебра и геометрия · 9 класс</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fbfaf7'/%3E%3Cpath d='M8 8h5l3 5 3-5h5l-5.5 8L24 24h-5l-3-5-3 5H8l5.5-8z' fill='%231f6feb'/%3E%3C/svg%3E">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/"><span class="dot"></span>Мат-библиотека <span class="grade">9 класс</span></a>
+    <nav class="main" id="nav">
+      <a href="#/" data-r="home">Поиск</a>
+      <a href="#/algebra" data-r="algebra">Алгебра</a>
+      <a href="#/geometry" data-r="geometry">Геометрия</a>
+      <a href="#/formulas" data-r="formulas">Формулы</a>
+      <a href="#/models" data-r="models">Модели</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main id="app"></main>
+  <footer class="foot">
+    <span>Математика 9 класса · теория, задачи, решения.</span>
+    <span>Источники: Мерзляк 9, материалы Летово, конспекты и листики.</span>
+    <span><kbd>/</kbd> — поиск</span>
+  </footer>
+</div>
+
+<script src="data/algebra.js"></script>
+<script src="data/geometry.js"></script>
+<script src="data/protasov.js"></script>
+<script src="data/models.js"></script>
+<script src="data/formulas.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script async src="vendor/mathjax-tex-svg.js"></script>
+</body>
+</html>
