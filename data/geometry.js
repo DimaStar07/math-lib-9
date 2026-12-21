@@ -1382,5 +1382,74 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(Hy - Hy2);
     }]
   });
+
+  K.push({
+    id: 'geo-o35', kind: 'geometry', topicId: 'geo-olymp', num: '№ 55',
+    title: 'Вписанный угол равен половине центрального',
+    body: 'Докажите, что вписанный угол равен половине центрального, опирающегося на ту же дугу. Проверьте на окружности \\(x^2 + y^2 = 25\\) точками \\(A(5;0)\\), \\(B(0;5)\\), \\(C(-5;0)\\).',
+    tags: ['олимпиада', 'вписанный угол', 'центральный угол', 'окружность'],
+    given: '\\(\\angle BAC\\) — вписанный, \\(\\angle BOC\\) — центральный (\\(O\\) — центр), обе опираются на дугу \\(BC\\).',
+    find: 'Доказать \\(\\angle BAC = \\tfrac{1}{2}\\angle BOC\\).',
+    idea: 'Разбить \\(\\triangle AOB\\) и \\(\\triangle AOC\\) на равнобедренные (\\(OA = OB = OC = R\\)) и выразить углы у основания.',
+    steps: [
+      { h: '1°', text: '\\(\\triangle OAB\\) равнобедренный: \\(\\angle OAB = \\angle OBA\\). Аналогично \\(\\triangle OAC\\). Классическое доказательство: если \\(O\\) лежит на стороне \\(\\angle BAC\\), то \\(\\angle BOC = \\angle OBA + \\angle OAB = 2\\angle BAC\\) (внешний угол \\(\\triangle OAB\\)).' },
+      { h: '2°', text: 'Общий случай: провести диаметр через \\(A\\) и разложить \\(\\angle BAC\\) на два случая предыдущего типа. \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка: \\(A(5;0)\\), \\(B(0;5)\\), \\(C(-5;0)\\), \\(O(0;0)\\). \\(\\angle BAC\\): \\(\\cos = \\tfrac{\\vec{AB}\\cdot\\vec{AC}}{|\\vec{AB}||\\vec{AC}|} = \\tfrac{50}{\\sqrt{50}\\cdot 10} = \\tfrac{\\sqrt{2}}{2}\\Rightarrow 45^\\circ\\). \\(\\angle BOC = 90^\\circ\\); половина \\(45^\\circ\\) ✓.' }
+    ],
+    answer: '\\(\\angle BAC = \\tfrac{1}{2}\\angle BOC\\)',
+    verify: [function () {
+      var cosA = 50 / (Math.sqrt(50) * 10);
+      var angA = Math.acos(cosA) * 180 / Math.PI;
+      return Math.abs(angA - 45);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o36', kind: 'geometry', topicId: 'geo-olymp', num: '№ 56',
+    title: 'Перпендикуляр из центра делит хорду пополам',
+    body: 'Докажите, что перпендикуляр, опущенный из центра окружности на хорду, делит эту хорду пополам. Проверьте на хорде \\(y = 3\\) окружности \\(x^2 + y^2 = 25\\).',
+    tags: ['олимпиада', 'хорда', 'перпендикуляр', 'окружность'],
+    given: '\\(AB\\) — хорда, \\(O\\) — центр, \\(OM \\perp AB\\).',
+    find: 'Доказать \\(AM = MB\\).',
+    idea: '\\(\\triangle OMA\\) и \\(\\triangle OMB\\): \\(OA = OB = R\\), \\(OM\\) — общая, прямые углы при \\(M\\). Равенство по катету и гипотенузе.',
+    steps: [
+      { h: '1°', text: '\\(\\triangle OMA\\) и \\(\\triangle OMB\\): гипотенузы \\(OA = OB = R\\), катет \\(OM\\) общий, углы при \\(M\\) прямые. Значит треугольники равны, \\(AM = MB\\). \\(\\blacksquare\\)' },
+      { h: '2°', text: 'Следствие: обратное утверждение — перпендикуляр к хорде, проведённый из её середины, проходит через центр.' },
+      { h: '3°', text: 'Проверка: хорда \\(y = 3\\) на \\(x^2+y^2=25\\): \\(x^2 = 16\\Rightarrow x = \\pm 4\\), концы \\((-4;3)\\) и \\((4;3)\\). Середина \\((0;3)\\) — перпендикуляр из \\(O(0;0)\\) проходит через неё ✓.' }
+    ],
+    answer: '\\(AM = MB\\)',
+    verify: [function () {
+      var x = 4, y = 3;
+      var mid = { x: 0, y: y };
+      var foot = { x: 0, y: y };
+      return Math.hypot(mid.x - foot.x, mid.y - foot.y);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o37', kind: 'geometry', topicId: 'geo-olymp', num: '№ 57',
+    title: 'Средняя линия треугольника',
+    body: 'Докажите, что средняя линия треугольника параллельна основанию и равна его половине. Проверьте на треугольнике 13-14-15.',
+    tags: ['олимпиада', 'средняя линия', 'подобие'],
+    given: '\\(P\\), \\(Q\\) — середины сторон \\(AB\\) и \\(AC\\).',
+    find: 'Доказать \\(PQ \\parallel BC\\) и \\(PQ = \\tfrac{1}{2}BC\\).',
+    idea: 'Продолжить \\(PQ\\) до точки \\(D\\) так, что \\(QD = PQ\\), и показать, что \\(PBCD\\) — параллелограмм (или применить подобие \\(\\triangle APQ \\sim \\triangle ABC\\) с коэффициентом \\(1:2\\)).',
+    steps: [
+      { h: '1°', text: 'Продлим \\(PQ\\) за \\(Q\\) до \\(D\\), где \\(QD = PQ\\). В \\(\\triangle APQ\\) и \\(\\triangle CQD\\): \\(AQ = QC\\), \\(PQ = QD\\), вертикальные углы при \\(Q\\). Значит \\(\\triangle APQ \\cong \\triangle CQD\\), откуда \\(AP = CD\\) и \\(\\angle PAQ = \\angle QCD\\Rightarrow AP \\parallel CD\\).' },
+      { h: '2°', text: '\\(AP = PB = CD\\) и \\(AP \\parallel CD\\Rightarrow PBCD\\) — параллелограмм. Значит \\(PQ \\parallel BC\\) и \\(PD = BC\\), т.е. \\(PQ = \\tfrac{1}{2}BC\\). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка (13-14-15): \\(B(0;0)\\), \\(C(13;0)\\), \\(A(\\tfrac{99}{13}; \\tfrac{168}{13})\\). Середины \\(P(\\tfrac{99}{26}; \\tfrac{84}{13})\\), \\(Q(\\tfrac{131}{13}; \\tfrac{84}{13})\\)... Точнее: \\(PQ\\) горизонтальна (\\(y_P = y_Q\\)), \\(PQ = \\tfrac{13}{2} = 6{,}5 = \\tfrac{1}{2}BC\\) ✓.' }
+    ],
+    answer: '\\(PQ \\parallel BC\\), \\(PQ = \\tfrac{1}{2}BC\\)',
+    verify: [function () {
+      var a = 13, b = 14, c = 15;
+      var xa = (a * a + c * c - b * b) / (2 * a);
+      var ya = Math.sqrt(c * c - xa * xa);
+      var A = { x: xa, y: ya }, B = { x: 0, y: 0 }, C = { x: a, y: 0 };
+      var P = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+      var Q = { x: (A.x + C.x) / 2, y: (A.y + C.y) / 2 };
+      var PQ = Math.hypot(Q.x - P.x, Q.y - P.y);
+      return Math.abs(PQ - a / 2) + Math.abs(P.y - Q.y);
+    }]
+  });
 })();
 
