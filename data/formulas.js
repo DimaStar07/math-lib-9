@@ -52,7 +52,7 @@ window.FORMULAS = [
     why: 'Умножение на сопряжённое убирает корни из знаменателя — так принято записывать ответ.',
     math: '(√a − √b)(√a + √b) = a − b по формуле разности квадратов.',
     vars: ['a', 'b'], labels: { a: 'a', b: 'b' }, init: { a: 5, b: 3 },
-    calc: function (v) { if (v.a === v.b) return NaN; return (Math.sqrt(v.a) + Math.sqrt(v.b)) / (v.a - v.b); }
+    calc: function (v) { if (v.a === v.b) return '—'; return (Math.sqrt(v.a) + Math.sqrt(v.b)) / (v.a - v.b); }
   },
   /* ---------- Алгебра: прогрессии ---------- */
   {
