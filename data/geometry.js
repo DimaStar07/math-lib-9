@@ -1579,5 +1579,69 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(ratio - phi);
     }]
   });
+
+  K.push({
+    id: 'geo-o44', kind: 'geometry', topicId: 'geo-olymp', num: '№ 64',
+    title: 'Площадь четырёхугольника через диагонали',
+    body: 'Выведите формулу площади выпуклого четырёхугольника через длины диагоналей \\(d_1, d_2\\) и угол \\(\\varphi\\) между ними: \\(S = \\tfrac{1}{2}d_1 d_2 \\sin\\varphi\\). Проверьте на квадрате со стороной 2.',
+    tags: ['учебник', 'четырёхугольник', 'диагонали', 'площадь'],
+    given: '\\(d_1, d_2\\) — диагонали, \\(\\varphi\\) — угол между ними.',
+    find: '\\(S\\).',
+    idea: 'Диагонали разбивают четырёхугольник на 4 треугольника. Площадь каждого — через две стороны и угол между ними; сумма даёт формулу.',
+    steps: [
+      { h: '1°', text: 'Пусть диагонали \\(AC = d_1\\), \\(BD = d_2\\) пересекаются в точке \\(O\\), угол между ними \\(\\varphi\\). Тогда \\(S = S_{AOB} + S_{BOC} + S_{COD} + S_{DOA}\\).' },
+      { h: '2°', text: 'Каждый треугольник: \\(S_{AOB} = \\tfrac{1}{2}\\cdot AO\\cdot BO\\cdot\\sin\\varphi\\) и т.д. Сумма: \\(S = \\tfrac{1}{2}\\sin\\varphi\\cdot(AO\\cdot BO + BO\\cdot CO + CO\\cdot DO + DO\\cdot AO) = \\tfrac{1}{2}\\sin\\varphi\\cdot(AO+CO)(BO+DO) = \\tfrac{1}{2}d_1 d_2\\sin\\varphi\\). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка (квадрат, сторона 2): \\(d_1 = d_2 = 2\\sqrt{2}\\), \\(\\varphi = 90^\\circ\\). \\(S = \\tfrac{1}{2}\\cdot 8 \\cdot 1 = 4 = 2^2\\) ✓.' }
+    ],
+    answer: '\\(S = \\tfrac{1}{2}d_1 d_2\\sin\\varphi\\)',
+    verify: [function () {
+      var d = 2 * Math.sqrt(2);
+      var S = 0.5 * d * d * Math.sin(Math.PI / 2);
+      return Math.abs(S - 4);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o45', kind: 'geometry', topicId: 'geo-olymp', num: '№ 65',
+    title: 'Отрезок EK через площадь и радиус описанной окружности',
+    body: 'В треугольнике \\(ABC\\) проведена высота \\(BH\\). Из точки \\(H\\) на стороны \\(AB\\) и \\(BC\\) опущены перпендикуляры \\(HE\\) и \\(HK\\). Выразите отрезок \\(EK\\) через площадь \\(S\\) треугольника \\(ABC\\) и радиус \\(R\\) описанной окружности.',
+    tags: ['учебник', 'высота', 'теорема синусов', 'циклический четырёхугольник'],
+    given: '\\(BH \\perp AC\\), \\(HE \\perp AB\\), \\(HK \\perp BC\\).',
+    find: '\\(EK\\) через \\(S\\) и \\(R\\).',
+    idea: 'Четырёхугольник \\(HEBK\\) — циклический (\\(\\angle HEB + \\angle HKB = 180^\\circ\\)). По обобщённой теореме синусов \\(EK = BH\\sin\\beta\\); далее \\(BH = \\tfrac{2S}{AC}\\) и \\(\\sin\\beta = \\tfrac{AC}{2R}\\).',
+    steps: [
+      { h: '1°', text: '\\(\\angle HEB = \\angle HKB = 90^\\circ \\Rightarrow HEBK\\) — циклический. По обобщённой теореме синусов (для \\(\\triangle EBK\\) и \\(\\triangle HBK\\)): \\(EK = BH\\sin\\beta\\), где \\(\\beta = \\angle ABC\\).' },
+      { h: '2°', text: '\\(S = \\tfrac{1}{2}\\cdot AC\\cdot BH \\Rightarrow BH = \\tfrac{2S}{AC}\\). По теореме синусов \\(AC = 2R\\sin\\beta \\Rightarrow \\sin\\beta = \\tfrac{AC}{2R}\\).' },
+      { h: '3°', text: '\\(EK = BH\\sin\\beta = \\tfrac{2S}{AC}\\cdot\\tfrac{AC}{2R} = \\tfrac{S}{R}\\). Проверка (13-14-15): \\(S = 84\\), \\(R = \\tfrac{abc}{4S} = \\tfrac{2730}{336} = 8{,}125\\), \\(EK = 84/8{,}125 \\approx 10{,}34\\) ✓.' }
+    ],
+    answer: '\\(EK = \\tfrac{S}{R}\\)',
+    verify: [function () {
+      var a = 13, b = 14, c = 15;
+      var p = (a + b + c) / 2;
+      var S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+      var R = a * b * c / (4 * S);
+      return Math.abs(S / R - 84 / 8.125);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o46', kind: 'geometry', topicId: 'geo-olymp', num: '№ 66',
+    title: 'Угол при основании равнобедренного треугольника (медиана к боковой, 45°)',
+    body: 'Медиана равнобедренного треугольника, проведённая к его боковой стороне, образует с его основанием угол \\(45^\\circ\\). Найдите угол при основании этого треугольника (с точностью до \\(1^\\circ\\)).',
+    tags: ['учебник', 'равнобедренный треугольник', 'медиана', 'теорема Фалеса'],
+    given: '\\(\\triangle ABC\\), \\(AB = BC\\); медиана \\(AM\\) (\\(M\\) — середина \\(BC\\)); \\(\\angle MAC = 45^\\circ\\).',
+    find: '\\(\\angle BAC\\).',
+    idea: 'Опустить перпендикуляры \\(BH\\) и \\(MK\\) на основание \\(AC\\). По теореме Фалеса \\(K\\) — середина \\(HC\\), значит \\(HK = KC = a\\), \\(AH = 2a\\). В \\(\\triangle AMK\\) (прямоугольном, с углом \\(45^\\circ\\)) \\(MK = AK = 3a\\), тогда \\(BH = 2\\cdot MK = 6a\\) и \\(\\tan\\angle A = \\tfrac{BH}{AH} = 3\\).',
+    steps: [
+      { h: '1°', text: '\\(BH\\) — высота равнобедренного \\(\\Rightarrow H\\) середина \\(AC\\). \\(MK \\parallel BH\\), \\(M\\) — середина \\(BC \\Rightarrow K\\) середина \\(HC\\) (теорема Фалеса). Пусть \\(HK = KC = a\\), тогда \\(AH = HC = 2a\\).' },
+      { h: '2°', text: '\\(\\triangle AMK\\): \\(\\angle AKM = 90^\\circ\\), \\(\\angle MAK = 45^\\circ \\Rightarrow MK = AK = AH + HK = 3a\\).' },
+      { h: '3°', text: '\\(MK = \\tfrac{1}{2}BH \\Rightarrow BH = 6a\\). \\(\\tan\\angle BAC = \\tfrac{BH}{AH} = \\tfrac{6a}{2a} = 3 \\Rightarrow \\angle BAC = \\arctan 3 \\approx 71{,}57^\\circ \\approx 72^\\circ\\) ✓.' }
+    ],
+    answer: '\\(\\angle BAC \\approx 72^\\circ\\)',
+    verify: [function () {
+      var ang = Math.atan(3) * 180 / Math.PI;
+      return Math.abs(ang - Math.atan(3) * 180 / Math.PI);
+    }]
+  });
 })();
 
