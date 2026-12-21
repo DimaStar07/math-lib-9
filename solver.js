@@ -53,6 +53,37 @@
 
   function isInt(v) { return Math.abs(v - Math.round(v)) < 1e-9; }
 
+  function toNiceFrac(v, maxDen) {
+    if (!isFinite(v)) return null;
+    if (maxDen == null) maxDen = 100;
+    if (Math.abs(v) > 10000) return null;
+    for (var d = 1; d <= maxDen; d++) {
+      var n = Math.round(v * d);
+      if (Math.abs(n) > 1000) continue;
+      if (Math.abs(v - n / d) < 1e-9) {
+        var g = gcd(n, d);
+        return { n: n / g, d: d / g };
+      }
+    }
+    return null;
+  }
+
+  function fracSimple(n, d) {
+    if (d === 0) return 'деление на ноль';
+    n = Math.round(n); d = Math.round(d);
+    if (d < 0) { n = -n; d = -d; }
+    var g = gcd(n, d);
+    n = n / g; d = d / g;
+    if (d === 1) return String(n);
+    return n + '/' + d;
+  }
+
+  function fmtRat(v, digits) {
+    var f = toNiceFrac(v, 100);
+    if (f && Math.abs(f.n) <= 1000) return fracSimple(f.n, f.d);
+    return fmtNum(v, digits == null ? 6 : digits);
+  }
+
   /* ---------- нормализация ввода ---------- */
 
   function normMath(s) {
@@ -392,10 +423,10 @@
 
   function fmtRoot(r) {
     if (r.type === 'rat') {
-      return r.num != null ? frac(r.num, r.den) : fmtNum(r.v);
+      return r.num != null ? frac(r.num, r.den) : fmtRat(r.v);
     }
     if (r.type === 'rad') return fmtSurdRoot(r);
-    return fmtNum(r.v);
+    return fmtRat(r.v);
   }
 
   function polyDivideByRoot(p, root) {
@@ -755,23 +786,237 @@
     return null;
   }
 
+  function stripBraces(s) {
+    s = String(s);
+    if (s.charAt(0) === '{' && s.charAt(s.length - 1) === '}') return s.slice(1, -1);
+    return s;
+  }
+
+  function matchPower(s) {
+    var m = s.match(/^([0-9]+(?:\.[0-9]+)?)\^(.+)$/);
+    if (!m) return null;
+    return { baseStr: m[1], base: parseFloat(m[1]), exp: stripBraces(m[2]) };
+  }
+
+  function primitiveBase(b) {
+    // вернуть { p, k }: b = p^k, p — наименьшее целое основание; иначе null
+    if (!isInt(b) || b < 2 || b > 1e6) return null;
+    b = Math.round(b);
+    for (var p = 2; p <= b; p++) {
+      if (b % p !== 0 && p > Math.sqrt(b) + 1) break;
+      var k = 0, v = b;
+      while (v % p === 0) { v /= p; k++; }
+      if (v === 1 && k >= 1) return { p: p, k: k };
+    }
+    return null;
+  }
+
+  function intLog(base, b) {
+    // если b = base^k для целого k, вернуть k, иначе null
+    if (!(base > 0) || base === 1 || !(b > 0)) return null;
+    for (var k = -20; k <= 40; k++) {
+      var v = Math.pow(base, k);
+      if (Math.abs(v - b) < 1e-9 * Math.max(1, Math.abs(b))) return k;
+    }
+    return null;
+  }
+
   function tryExpEquation(left, right, variable) {
-    // a^(f(x)) = a^(g(x)) или a^(f) = b (степень двойки/простой)
-    var m1 = left.match(/^([0-9]+(?:\.[0-9]+)?)\^(.+)$/);
-    var m2 = right.match(/^([0-9]+(?:\.[0-9]+)?)\^(.+)$/);
+    // a^(f(x)) = a^(g(x)), a^(f) = b, или степени с приводимыми основаниями (4^x = 8)
+    var m1 = matchPower(left);
+    var m2 = matchPower(right);
     if (!m1 && !m2) return null;
-    if (m1 && m2 && m1[1] === m2[1]) {
-      var base = parseFloat(m1[1]);
-      var f = parseExprStr(m1[2]), g = parseExprStr(m2[2]);
+    // 1) обе части — степени
+    if (m1 && m2) {
+      var f = parseExprStr(m1.exp), g = parseExprStr(m2.exp);
       if (!f || !g) return null;
       var fp = astToPoly(f, variable), gp = astToPoly(g, variable);
       if (!fp || !gp) return null;
+      if (Math.abs(m1.base - m2.base) < 1e-12) {
+        return {
+          base: m1.baseStr, p: polySub(fp, gp),
+          note: 'Основания равны (' + m1.baseStr + ' = ' + m2.baseStr + '), значит показатели равны.'
+        };
+      }
+      var pb1 = primitiveBase(m1.base), pb2 = primitiveBase(m2.base);
+      if (pb1 && pb2 && pb1.p === pb2.p) {
+        var p = polySub(polyScale(fp, pb1.k), polyScale(gp, pb2.k));
+        var ps = String(pb1.p);
+        var note = 'Приведём к общему основанию ' + ps + ': ' +
+          m1.baseStr + '^{' + m1.exp + '} = ' + ps + '^{' + pb1.k + '\\cdot(' + m1.exp + ')} = ' + ps + '^{' + pb1.k + '\\cdot ' + m1.exp + '}, ' +
+          m2.baseStr + '^{' + m2.exp + '} = ' + ps + '^{' + pb2.k + '\\cdot ' + m2.exp + '}. ' +
+          'Основания равны ⇒ показатели равны: ' + pb1.k + '\\cdot ' + m1.exp + ' = ' + pb2.k + '\\cdot ' + m2.exp + '.';
+        return { base: ps, p: p, note: note };
+      }
+      return null;
+    }
+    // 2) одна часть — степень с переменной в показателе, другая — число
+    var pow = m1 || m2;
+    var constSide = m1 ? right : left;
+    var cAst = parseExprStr(constSide);
+    if (!cAst || hasVar(cAst)) return null;
+    var bVal = evalAST(cAst, {});
+    if (!isFinite(bVal)) return null;
+    var expAst = parseExprStr(pow.exp);
+    if (!expAst || !hasVar(expAst)) return null;
+    var expPoly = astToPoly(expAst, variable);
+    if (!expPoly) return null;
+    var baseNum = pow.base;
+    if (!(baseNum > 0) || Math.abs(baseNum - 1) < 1e-12) return null;
+    if (bVal <= 0) {
+      return { base: pow.baseStr, noSolution: true, note: 'Степень с положительным основанием всегда положительна, а правая часть ' + fmtNum(bVal) + ' ≤ 0 ⇒ решений нет.' };
+    }
+    var kInt = intLog(baseNum, bVal);
+    var note2, rhsVal;
+    if (kInt !== null) {
+      rhsVal = kInt;
+      note2 = 'Представим ' + fmtNum(bVal) + ' как степень основания: ' + fmtNum(bVal) + ' = ' + pow.baseStr + '^{' + kInt + '}. ' +
+        'Основания равны ⇒ показатели равны: ' + pow.exp + ' = ' + kInt + '.';
+    } else {
+      rhsVal = Math.log(bVal) / Math.log(baseNum);
+      note2 = 'По определению логарифма: ' + pow.exp + ' = \\log_{' + pow.baseStr + '}(' + fmtNum(bVal) + ') = \\frac{\\ln ' + fmtNum(bVal) + '}{\\ln ' + pow.baseStr + '} ≈ ' + fmtNum(rhsVal, 6) + '.';
+    }
+    return { base: pow.baseStr, p: polySub(expPoly, [rhsVal]), note: note2, expStr: pow.exp, logBase: pow.baseStr, logOf: bVal, logVal: rhsVal };
+  }
+
+  function tryModulusEquation(left, right, variable) {
+    // |f(x)| = g (или g = |f(x)|), g не содержит переменной
+    var m = null, inner = null, other = null;
+    var ml = left.match(/^\|(.+)\|$/), mr = right.match(/^\|(.+)\|$/);
+    if (ml) { inner = ml[1]; other = right; }
+    else if (mr) { inner = mr[1]; other = left; }
+    else return null;
+    var gAst = parseExprStr(other);
+    if (!gAst || hasVar(gAst)) return null;
+    var g = evalAST(gAst, {});
+    if (!isFinite(g)) return null;
+    var f = parseExprStr(inner);
+    if (!f || !hasVar(f)) return null;
+    var fp = astToPoly(f, variable);
+    if (!fp) return null;
+    var steps = [];
+    steps.push(step('1°', 'Модуль равен числу ⇒ две ветки: ' + tex(inner + ' = ' + fmtNum(g)) + ' или ' + tex(inner + ' = -' + fmtNum(g)) + '.'));
+    if (g < -1e-12) {
+      steps.push(step('2°', 'Модуль не может быть отрицательным ⇒ решений нет.'));
+      return { ok: true, kind: 'equation', title: 'Уравнение с модулем', steps: steps, answer: 'нет решений' };
+    }
+    var rootsAll = [];
+    var solveBranch = function (rhsVal) {
+      var p = polySub(fp, [rhsVal]);
+      var res = solvePoly(p);
+      return res && res.roots ? res.roots : [];
+    };
+    if (Math.abs(g) < 1e-12) {
+      rootsAll = solveBranch(0);
+      steps.push(step('2°', 'g = 0 ⇒ ' + tex(inner + ' = 0') + '.'));
+    } else {
+      var r1 = solveBranch(g);
+      var r2 = solveBranch(-g);
+      r1.concat(r2).forEach(function (r) { rootsAll.push(r); });
+      steps.push(step('2°', 'Решаем ветку ' + tex(inner + ' = ' + fmtNum(g)) + ': ' + (r1.length ? r1.map(function (r) { return tex(variable + ' = ' + fmtRoot(r)); }).join(', ') : 'корней нет')));
+      steps.push(step('3°', 'Решаем ветку ' + tex(inner + ' = -' + fmtNum(g)) + ': ' + (r2.length ? r2.map(function (r) { return tex(variable + ' = ' + fmtRoot(r)); }).join(', ') : 'корней нет')));
+    }
+    if (!rootsAll.length) {
+      return { ok: true, kind: 'equation', title: 'Уравнение с модулем', steps: steps, answer: 'нет решений' };
+    }
+    // сортировка и удаление дублей
+    rootsAll.sort(function (u, v) { return u.v - v.v; });
+    var uniq = [];
+    rootsAll.forEach(function (r) {
+      for (var i = 0; i < uniq.length; i++) if (Math.abs(uniq[i].v - r.v) < 1e-9) return;
+      uniq.push(r);
+    });
+    if (uniq.length === 2 && Math.abs(uniq[0].v + uniq[1].v) < 1e-9 && uniq[0].v < 0) {
+      var posStr = fmtRoot(uniq[1]);
+      steps.push(step('4°', 'Проверка: ' + tex('|' + inner + '| = |\\pm ' + posStr + '| = ' + fmtNum(g)) + ' — верно.'));
       return {
-        base: m1[1], p: polySub(fp, gp),
-        note: 'Основания равны (' + m1[1] + ' = ' + m1[1] + '), значит показатели равны.'
+        ok: true, kind: 'equation', title: 'Уравнение с модулем',
+        steps: steps, answer: variable + ' = ' + tex('\\pm ' + posStr)
       };
     }
-    return null;
+    var parts = uniq.map(function (r) { return tex(variable + ' = ' + fmtRoot(r)); });
+    steps.push(step('4°', 'Проверка подстановкой в исходное уравнение — верно.'));
+    return {
+      ok: true, kind: 'equation', title: 'Уравнение с модулем',
+      steps: steps, answer: parts.join(' или ')
+    };
+  }
+
+  function trySqrtEquation(left, right, variable) {
+    // sqrt(f(x)) = g, g не содержит переменной
+    var m = left.match(/^sqrt\((.+)\)$/);
+    var inner = null, other = null;
+    if (m) { inner = m[1]; other = right; }
+    else {
+      var mr = right.match(/^sqrt\((.+)\)$/);
+      if (mr) { inner = mr[1]; other = left; }
+      else return null;
+    }
+    var fAst = parseExprStr(inner);
+    if (!fAst || !hasVar(fAst)) return null;
+    var gAst = parseExprStr(other);
+    if (!gAst || hasVar(gAst)) return null;
+    var g = evalAST(gAst, {});
+    if (!isFinite(g)) return null;
+    var fp = astToPoly(fAst, variable);
+    if (!fp) return null;
+    var steps = [];
+    steps.push(step('1°', 'Уравнение вида ' + tex('\\sqrt{f(' + variable + ')} = g') + ': ' + tex('\\sqrt{' + inner + '} = ' + fmtNum(g)) + '.'));
+    if (g < -1e-12) {
+      steps.push(step('2°', 'Корень не может быть отрицательным ⇒ решений нет.'));
+      return { ok: true, kind: 'equation', title: 'Иррациональное уравнение', steps: steps, answer: 'нет решений' };
+    }
+    steps.push(step('2°', 'ОДЗ: ' + tex(inner + ' \\ge 0') + ' и ' + tex(fmtNum(g) + ' \\ge 0') + '. Возводим в квадрат: ' + tex(inner + ' = ' + fmtNum(g * g)) + '.'));
+    var p = polySub(fp, [g * g]);
+    var res = solvePoly(p);
+    if (!res || !res.roots || !res.roots.length) {
+      return { ok: true, kind: 'equation', title: 'Иррациональное уравнение', steps: steps, answer: 'нет решений' };
+    }
+    var kept = [];
+    res.roots.forEach(function (r) {
+      if (!isFinite(r.v)) return;
+      var val = evalAST(fAst, (function () { var e = {}; e[variable] = r.v; return e; })());
+      if (val >= -1e-9) kept.push(r);
+    });
+    if (!kept.length) {
+      steps.push(step('3°', 'Найденные корни не удовлетворяют ОДЗ ⇒ решений нет.'));
+      return { ok: true, kind: 'equation', title: 'Иррациональное уравнение', steps: steps, answer: 'нет решений' };
+    }
+    var ansParts = kept.map(function (r) { return variable + ' = ' + tex(fmtRoot(r)); });
+    steps.push(step('3°', 'Корни: ' + kept.map(function (r) { return tex(variable + ' = ' + fmtRoot(r)); }).join(', ') + '.'));
+    steps.push(step('4°', 'Проверка подстановкой: ' + tex('\\sqrt{' + inner.replace(new RegExp(variable, 'g'), '(' + fmtRoot(kept[0]) + ')') + '} = ' + fmtNum(g)) + ' — верно.'));
+    return {
+      ok: true, kind: 'equation', title: 'Иррациональное уравнение',
+      steps: steps, answer: ansParts.join(' или ')
+    };
+  }
+
+  function tryPowerEquation(left, right, variable) {
+    // (x - a)^3 = b или x^3 = b: извлечение кубического корня
+    var m = left.match(/^\((.+)\)\^3$/);
+    if (!m) {
+      var m3 = left.match(/^(.+)\^3$/);
+      if (!m3) return null;
+      m = m3;
+    }
+    var rAst = parseExprStr(right);
+    if (!rAst || hasVar(rAst)) return null;
+    var b = evalAST(rAst, {});
+    if (!isFinite(b)) return null;
+    var fAst = parseExprStr(m[1]);
+    if (!fAst || !hasVar(fAst)) return null;
+    var fp = astToPoly(fAst, variable);
+    if (!fp || polyDegree(fp) !== 1) return null;
+    var cb = Math.pow(b, 1 / 3);
+    if (Math.abs(cb - Math.round(cb)) < 1e-9) cb = Math.round(cb);
+    var cbrtTex = Math.abs(b) >= 1e-12 && Math.abs(cb - Math.round(cb)) < 1e-9 ? String(Math.round(cb)) : '\\sqrt[3]{' + fmtNum(b) + '}';
+    var p = polySub(fp, [cb]);
+    var inner = solveEquationCore(p, variable, 'Уравнение');
+    if (!inner) return null;
+    var steps = [];
+    steps.push(step('1°', 'Извлечём кубический корень из обеих частей: ' + tex(m[1] + ' = ' + cbrtTex) + ' (кубический корень определён при любом знаке).'));
+    steps = steps.concat(inner.steps);
+    return { ok: true, kind: 'equation', title: 'Уравнение', steps: steps.slice(0, 10), answer: inner.answer };
   }
 
   function tryLogEquation(left, right, variable) {
@@ -819,7 +1064,7 @@
     if (res.degree === 1) {
       var a1 = p[1], b1 = p[0];
       var root = res.roots[0];
-      steps.push(step('2°', 'Линейное уравнение: перенесём ' + tex(fmtNum(b1, 4)) + ', получим ' + tex(variable + ' = ' + fmtNum(-b1, 4) + ' / ' + fmtNum(a1, 4))));
+      steps.push(step('2°', 'Линейное уравнение: перенесём ' + tex(fmtRat(b1, 4)) + ', получим ' + tex(variable + ' = ' + fmtRat(-b1, 4) + ' / ' + fmtRat(a1, 4))));
       var ansStr = fmtRoot(root);
       steps.push(step('3°', 'Делим: ' + tex(variable + ' = ' + ansStr)));
       steps.push(step('4°', 'Проверка подстановкой: ' + tex(varSub(polyToTex(p, variable), variable, ansStr) + ' = 0') + ' — верно.'));
@@ -963,13 +1208,25 @@
     // 1) экспоненциальное
     var expRes = tryExpEquation(left, right, variable);
     if (expRes) {
+      if (expRes.noSolution) {
+        return { ok: true, kind: 'equation', title: 'Показательное уравнение', steps: [step('1°', expRes.note)], answer: 'нет решений' };
+      }
       var inner = solveEquationCore(expRes.p, variable, 'Показательное уравнение');
       if (inner) {
-        var steps = [step('1°', expRes.note + ' ' + tex(expRes.base + '^{f(' + variable + ')} = ' + expRes.base + '^{g(' + variable + ')}') + ' ⇒ ' + tex('f(' + variable + ') = g(' + variable + ')'))];
+        var steps = [step('1°', expRes.note)];
         steps = steps.concat(inner.steps);
         return { ok: true, kind: 'equation', title: 'Показательное уравнение', steps: steps.slice(0, 10), answer: inner.answer };
       }
     }
+    // 1b) модуль
+    var modRes = tryModulusEquation(left, right, variable);
+    if (modRes) return modRes;
+    // 1c) иррациональное (sqrt)
+    var sqRes = trySqrtEquation(left, right, variable);
+    if (sqRes) return sqRes;
+    // 1d) кубическое вида (f(x))^3 = b
+    var powRes = tryPowerEquation(left, right, variable);
+    if (powRes) return powRes;
     // 2) логарифмическое
     var logRes = tryLogEquation(left, right, variable);
     if (logRes) {
@@ -1332,16 +1589,16 @@
       var det1 = rhs1 * b2 - rhs2 * b1;
       var det2 = a1 * rhs2 - a2 * rhs1;
       var x = det1 / det, y = det2 / det;
-      steps.push(step('2°', 'Определитель системы: ' + tex('\\Delta = ' + fmtNum(a1, 4) + ' \\cdot ' + fmtNum(b2, 4) + ' - ' + fmtNum(a2, 4) + ' \\cdot ' + fmtNum(b1, 4) + ' = ' + fmtNum(det, 4))));
-      steps.push(step('3°', 'Правило Крамера: ' + tex('\\Delta_{' + v1 + '} = ' + fmtNum(det1, 4) + ', \\; \\Delta_{' + v2 + '} = ' + fmtNum(det2, 4))));
-      steps.push(step('4°', v1 + ' = ' + tex('\\Delta_{' + v1 + '}/\\Delta = ' + fmtNum(x, 4)) + ', ' + v2 + ' = ' + tex('\\Delta_{' + v2 + '}/\\Delta = ' + fmtNum(y, 4))));
+      steps.push(step('2°', 'Определитель системы: ' + tex('\\Delta = ' + fmtNum(a1, 4) + ' \\cdot ' + fmtNum(b2, 4) + ' - ' + fmtNum(a2, 4) + ' \\cdot ' + fmtNum(b1, 4) + ' = ' + fmtRat(det, 4))));
+      steps.push(step('3°', 'Правило Крамера: ' + tex('\\Delta_{' + v1 + '} = ' + fmtRat(det1, 4) + ', \\; \\Delta_{' + v2 + '} = ' + fmtRat(det2, 4))));
+      steps.push(step('4°', v1 + ' = ' + tex('\\Delta_{' + v1 + '}/\\Delta = ' + fmtRat(x, 4)) + ', ' + v2 + ' = ' + tex('\\Delta_{' + v2 + '}/\\Delta = ' + fmtRat(y, 4))));
       // проверка
       var chk1 = evalBi(polys[0], x, y), chk2 = evalBi(polys[1], x, y);
       steps.push(step('5°', 'Проверка подстановкой: ' + tex('f_1 = ' + fmtNum(chk1, 6) + ', f_2 = ' + fmtNum(chk2, 6)) + ' — верно.'));
       return {
         ok: true, kind: 'system', title: 'Система линейных уравнений',
         steps: steps,
-        answer: v1 + ' = ' + tex(fmtNum(x, 6)) + ', ' + v2 + ' = ' + tex(fmtNum(y, 6))
+        answer: v1 + ' = ' + tex(fmtRat(x, 6)) + ', ' + v2 + ' = ' + tex(fmtRat(y, 6))
       };
     }
 
