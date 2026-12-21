@@ -72,7 +72,7 @@ window.GEO = { topics: [], tasks: [] };
     summary: 'Параллелограмм, трапеция, ромб, площадь через высоту, диагонали и среднюю линию.',
     theory: [
       { type: 'h', text: 'Площади' },
-      { type: 'formula', tex: '\\begin{aligned} S_{\\text{паралл}} &= a h_a = ab\\sin\\alpha,\\\\ S_{\\text{трап}} &= \\frac{a+b}{2}\\,h,\\\\ S_{\\text{ромб}} &= \\frac{d_1 d_2}{2},\\\\ S_{\\text{четырёхуг}} &= \\frac{d_1 d_2 \\sin\\varphi}{2} \\text{ (по диагоналям)}. \\end{aligned}' },
+      { type: 'formula', tex: '\\begin{aligned} S_{\\text{паралл}} &= a h_a = ab\\sin\\alpha,\\ S_{\\text{трап}} &= \\frac{a+b}{2}\\,h,\\ S_{\\text{ромб}} &= \\frac{d_1 d_2}{2},\\ S_{\\text{четырёхуг}} &= \\frac{d_1 d_2 \\sin\\varphi}{2} \\text{ (по диагоналям)}. \\end{aligned}' },
       { type: 'h', text: 'Свойства' },
       { type: 'ul', items: [
         'Диагонали параллелограмма делятся точкой пересечения пополам.',
@@ -106,9 +106,9 @@ window.GEO = { topics: [], tasks: [] };
     summary: 'Куб, параллелепипед, призма, пирамида, цилиндр, конус, шар — формулы и 3D-модели.',
     theory: [
       { type: 'h', text: 'Объёмы' },
-      { type: 'formula', tex: '\\begin{aligned} V_{\\text{куб}} &= a^3, & d &= a\\sqrt3,\\\\ V_{\\text{паралл}} &= abc, & d^2 &= a^2+b^2+c^2,\\\\ V_{\\text{призма}} &= S_{\\text{осн}} h,\\\\ V_{\\text{пирамида}} &= \\tfrac{1}{3} S_{\\text{осн}} h,\\\\ V_{\\text{цилиндр}} &= \\pi R^2 h,\\\\ V_{\\text{конус}} &= \\tfrac{1}{3}\\pi R^2 h,\\\\ V_{\\text{шар}} &= \\tfrac{4}{3}\\pi R^3. \\end{aligned}' },
+      { type: 'formula', tex: '\\begin{aligned} V_{\\text{куб}} &= a^3, & d &= a\\sqrt3,\\ V_{\\text{паралл}} &= abc, & d^2 &= a^2+b^2+c^2,\\ V_{\\text{призма}} &= S_{\\text{осн}} h,\\ V_{\\text{пирамида}} &= \\tfrac{1}{3} S_{\\text{осн}} h,\\ V_{\\text{цилиндр}} &= \\pi R^2 h,\\ V_{\\text{конус}} &= \\tfrac{1}{3}\\pi R^2 h,\\ V_{\\text{шар}} &= \\tfrac{4}{3}\\pi R^3. \\end{aligned}' },
       { type: 'h', text: 'Площади поверхности' },
-      { type: 'formula', tex: '\\begin{aligned} S_{\\text{куб}} &= 6a^2, \\\\ S_{\\text{цил}} &= 2\\pi R(R+h), \\\\ S_{\\text{шар}} &= 4\\pi R^2. \\end{aligned}' },
+      { type: 'formula', tex: '\\begin{aligned} S_{\\text{куб}} &= 6a^2, \\ S_{\\text{цил}} &= 2\\pi R(R+h), \\ S_{\\text{шар}} &= 4\\pi R^2. \\end{aligned}' },
       { type: 'note', text: 'У правильного тетраэдра с ребром a: \\(V = \\dfrac{a^3\\sqrt2}{12}\\), \\(S = a^2\\sqrt3\\).' }
     ]
   });
