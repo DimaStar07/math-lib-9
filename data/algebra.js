@@ -672,4 +672,177 @@ window.ALG = { topics: [], tasks: [] };
     answer: '18',
     verify: [function () { var b1 = 2, q = 6 / 2; return b1 * q * q - 18; }]
   });
+
+  /* ================= УЧЕБНИК 9 КЛАСС (Летово) ================= */
+  K.push({
+    id: 'alg-tb1', kind: 'algebra', topicId: 'alg-quadratic', num: '№ 34',
+    title: 'Высота, проведённая к гипотенузе',
+    body: 'В прямоугольном треугольнике высота \\(h\\), проведённая к гипотенузе, образует с катетами углы, равные острым углам треугольника. Выразите \\(h\\) через катеты \\(a, b\\) и гипотенузу \\(c\\).',
+    tags: ['учебник', 'прямоугольный треугольник', 'высота', 'метрика'],
+    given: 'Прямоугольный треугольник, катеты \\(a, b\\), гипотенуза \\(c\\), высота к гипотенузе \\(h\\).',
+    find: 'Выразить \\(h\\).',
+    idea: 'Площадь треугольника можно вычислить двумя способами: через катеты и через гипотенузу с высотой.',
+    steps: [
+      { h: '1°', text: '\\(S = \\dfrac{1}{2}ab\\) (катеты) и \\(S = \\dfrac{1}{2}ch\\) (гипотенуза и высота).' },
+      { h: '2°', text: 'Приравниваем: \\(\\dfrac{1}{2}ab = \\dfrac{1}{2}ch\\), откуда \\(h = \\dfrac{ab}{c}\\).' },
+      { h: '3°', text: 'Через острый угол \\(\\alpha\\) (противолежащий катету \\(a\\)): \\(a = c\\sin\\alpha\\), \\(b = c\\cos\\alpha\\), значит \\(h = c\\sin\\alpha\\cos\\alpha\\).' }
+    ],
+    answer: '\\(h = \\dfrac{ab}{c} = c\\sin\\alpha\\cos\\alpha\\)',
+    verify: [function () { var a = 3, b = 4, c = 5; return (a * b) / c - c * Math.sin(Math.atan2(a, b)) * Math.cos(Math.atan2(a, b)); }]
+  });
+
+  K.push({
+    id: 'alg-tb2', kind: 'algebra', topicId: 'alg-equations', num: '№ 35',
+    title: 'Высота трубы по длине тени (задача учебника)',
+    body: 'В полдень заводская труба отбрасывает тень длиной 56 м. Высота солнца в этот день — 40°. Найдите высоту трубы.',
+    tags: ['учебник', 'тригонометрия', 'применение', 'tan'],
+    given: 'Тень 56 м, угол солнца 40°.',
+    find: 'Высота трубы \\(h\\).',
+    idea: '\\(\\operatorname{tg} 40^\\circ = \\dfrac{h}{56}\\), значит \\(h = 56 \\operatorname{tg} 40^\\circ\\).',
+    steps: [
+      { h: '1°', text: 'В прямоугольном треугольнике (труба — вертикальный катет, тень — горизонтальный, луч солнца — гипотенуза) угол у земли равен 40°.' },
+      { h: '2°', text: '\\(\\operatorname{tg} 40^\\circ = \\dfrac{h}{56}\\).' },
+      { h: '3°', text: '\\(h = 56 \\cdot \\operatorname{tg} 40^\\circ \\approx 56 \\cdot 0{,}8391 \\approx 47\\) м.' }
+    ],
+    answer: '\\(h = 56\\operatorname{tg}40^\\circ \\approx 47\\) м',
+    verify: [function () { return Math.abs(56 * Math.tan(40 * Math.PI / 180) - 47) < 0.05 ? 0 : 1; }]
+  });
+
+  K.push({
+    id: 'alg-tb3', kind: 'algebra', topicId: 'alg-functions', num: '№ 36',
+    title: 'Большая сторона треугольника по двум углам и периметру (пример 2 учебника)',
+    body: 'Два угла треугольника равны 11° и 23°, а его периметр равен 285 см. Найдите большую сторону с точностью до 1 см.',
+    tags: ['учебник', 'теорема синусов', 'периметр'],
+    given: '\\(\\angle A = 11^\\circ,\\; \\angle B = 23^\\circ,\\; P = 285\\) см.',
+    find: 'Большая сторона.',
+    idea: 'Третий угол \\(180^\\circ - 11^\\circ - 23^\\circ = 146^\\circ\\). По теореме синусов стороны относятся как синусы противолежащих углов.',
+    steps: [
+      { h: '1°', text: 'Третий угол: \\(180^\\circ - 11^\\circ - 23^\\circ = 146^\\circ\\) — он тупой, ему против лежит большая сторона.' },
+      { h: '2°', text: '\\(\\sin 11^\\circ \\approx 0{,}19\\), \\(\\sin 23^\\circ \\approx 0{,}39\\), \\(\\sin 146^\\circ = \\sin 34^\\circ \\approx 0{,}56\\).' },
+      { h: '3°', text: 'Стороны относятся как \\(19 : 39 : 56\\). Обозначим их \\(19x, 39x, 56x\\): \\(19x + 39x + 56x = 114x = 285\\), \\(x = 2{,}5\\).' },
+      { h: '4°', text: 'Большая сторона \\(56x = 140\\) см.' }
+    ],
+    answer: '\\(\\approx 140\\) см',
+    verify: [function () {
+      var p = 285, A = 11 * Math.PI / 180, B = 23 * Math.PI / 180, C = Math.PI - A - B;
+      var k = p / (Math.sin(A) + Math.sin(B) + Math.sin(C));
+      return Math.abs(k * Math.sin(C) - 140) < 0.5 ? 0 : 1;
+    }]
+  });
+
+  K.push({
+    id: 'alg-tb4', kind: 'algebra', topicId: 'alg-functions', num: '№ 37',
+    title: 'Хорда PQ вписанной в квадрат окружности (пример 3 учебника)',
+    body: 'Окружность, вписанная в квадрат \\(ABCD\\), касается стороны \\(BC\\) в точке \\(K\\). Отрезки \\(AK\\) и \\(DK\\) пересекают окружность в точках \\(P\\) и \\(Q\\). Найдите \\(PQ\\), если сторона квадрата равна 1.',
+    tags: ['учебник', 'теорема синусов', 'хорда', 'вписанная окружность'],
+    given: 'Квадрат со стороной 1, вписанная окружность, \\(K\\) — точка касания на \\(BC\\).',
+    find: '\\(PQ\\).',
+    idea: '\\(PQ\\) — хорда окружности радиуса \\(R = 1/2\\); её длина \\(PQ = 2R\\sin(\\angle PKQ)\\), а \\(\\angle PKQ = 2\\alpha\\), где \\(\\alpha\\) — угол \\(AKH\\).',
+    steps: [
+      { h: '1°', text: '\\(K\\) — середина \\(BC\\), поэтому \\(\\triangle AKD\\) равнобедренный; высота \\(KH\\) — медиана. \\(AK = \\sqrt{1 + (1/2)^2} = \\dfrac{\\sqrt5}{2}\\).' },
+      { h: '2°', text: 'В прямоугольном \\(\\triangle AKH\\): \\(\\sin\\alpha = \\dfrac{AH}{AK} = \\dfrac{1/2}{\\sqrt5/2} = \\dfrac{1}{\\sqrt5}\\), \\(\\cos\\alpha = \\dfrac{HK}{AK} = \\dfrac{1}{\\sqrt5/2} = \\dfrac{2}{\\sqrt5}\\).' },
+      { h: '3°', text: '\\(\\angle PKQ = 2\\alpha\\) (вписанный угол), значит \\(PQ = 2R\\sin 2\\alpha = 1 \\cdot 2\\sin\\alpha\\cos\\alpha = 2 \\cdot \\dfrac{1}{\\sqrt5} \\cdot \\dfrac{2}{\\sqrt5} = \\dfrac{4}{5} = 0{,}8\\).' }
+    ],
+    answer: '\\(PQ = 0{,}8\\)',
+    verify: [function () { var sa = 1 / Math.sqrt(5), ca = 2 / Math.sqrt(5); return 2 * sa * ca - 0.8; }]
+  });
+
+  K.push({
+    id: 'alg-tb5', kind: 'algebra', topicId: 'alg-equations', num: '№ 38',
+    title: 'Отношение диагоналей вписанного четырёхугольника (пример 4 учебника)',
+    body: 'Два противоположных угла четырёхугольника прямые, а третий равен 45°. Найдите отношение диагоналей.',
+    tags: ['учебник', 'вписанный четырёхугольник', 'теорема синусов', 'диагонали'],
+    given: 'Четырёхугольник \\(ABCD\\): \\(\\angle A = \\angle C = 90^\\circ\\), \\(\\angle D = 45^\\circ\\).',
+    find: '\\(\\dfrac{BD}{AC}\\).',
+    idea: 'Сумма противоположных углов \\(180^\\circ\\) — четырёхугольник вписан. Диагонали — хорды; применим теорему синусов.',
+    steps: [
+      { h: '1°', text: '\\(\\angle A + \\angle C = 180^\\circ\\) — четырёхугольник вписан в окружность радиуса \\(R\\).' },
+      { h: '2°', text: 'На хорду \\(AC\\) опирается угол \\(45^\\circ\\) (при \\(D\\)), на хорду \\(BD\\) — прямой угол: \\(AC = 2R\\sin 45^\\circ\\), \\(BD = 2R\\sin 90^\\circ = 2R\\).' },
+      { h: '3°', text: '\\(\\dfrac{BD}{AC} = \\dfrac{1}{\\sin 45^\\circ} = \\sqrt2\\).' }
+    ],
+    answer: '\\(\\sqrt2\\)',
+    verify: [function () { return 1 / Math.sin(45 * Math.PI / 180) - Math.SQRT2; }]
+  });
+
+  K.push({
+    id: 'alg-tb6', kind: 'algebra', topicId: 'alg-functions', num: '№ 39',
+    title: 'Отрезок EK через площадь и радиус (пример 5 учебника)',
+    body: 'В треугольнике \\(ABC\\) проведена высота \\(BH\\). Из точки \\(H\\) на стороны опущены перпендикуляры \\(HE\\) и \\(HK\\). Выразите отрезок \\(EK\\) через площадь \\(S\\) треугольника и радиус \\(R\\) описанной окружности.',
+    tags: ['учебник', 'высота', 'теорема синусов', 'вписанный четырёхугольник'],
+    given: 'Высота \\(BH\\), перпендикуляры \\(HE \\perp AB\\), \\(HK \\perp BC\\).',
+    find: '\\(EK\\) через \\(S\\) и \\(R\\).',
+    idea: 'Четырёхугольник \\(HEBK\\) вписан (два прямых угла), его диаметр — \\(BH = h\\). Применим теорему синусов к хорде \\(EK\\).',
+    steps: [
+      { h: '1°', text: '\\(\\angle BEH = \\angle BKH = 90^\\circ\\) — четырёхугольник \\(HEBK\\) вписан, диаметр — высота \\(h = BH\\).' },
+      { h: '2°', text: 'По теореме синусов для хорды \\(EK\\): \\(EK = h\\sin\\beta\\), где \\(\\beta = \\angle EBK\\).' },
+      { h: '3°', text: '\\(h = \\dfrac{2S}{AC}\\) (площадь), \\(\\sin\\beta = \\dfrac{AC}{2R}\\) (теорема синусов для \\(\\triangle ABC\\)).' },
+      { h: '4°', text: '\\(EK = \\dfrac{2S}{AC} \\cdot \\dfrac{AC}{2R} = \\dfrac{S}{R}\\).' }
+    ],
+    answer: '\\(EK = \\dfrac{S}{R}\\)',
+    verify: [function () {
+      // Числовая проверка: треугольник, высота, перпендикуляры, EK = S/R
+      var A = { x: -2, y: 0 }, B = { x: 0, y: 3 }, C = { x: 3, y: 0 };
+      var H = { x: 0, y: 0 }; // BH — высота к AC (AC на оси x)
+      // E — проекция H на AB, K — проекция H на BC
+      function proj(P, a, b) { var dx = b.x - a.x, dy = b.y - a.y, L = dx * dx + dy * dy; var t = ((P.x - a.x) * dx + (P.y - a.y) * dy) / L; return { x: a.x + t * dx, y: a.y + t * dy }; }
+      var E = proj(H, A, B), K = proj(H, B, C);
+      var EK = Math.hypot(E.x - K.x, E.y - K.y);
+      // S и R
+      var S = Math.abs((B.x - A.x) * (C.y - A.y) - (C.x - A.x) * (B.y - A.y)) / 2;
+      var a = Math.hypot(B.x - C.x, B.y - C.y), b = Math.hypot(A.x - C.x, A.y - C.y), c = Math.hypot(A.x - B.x, A.y - B.y);
+      var R = a * b * c / (4 * S);
+      return EK - S / R;
+    }]
+  });
+
+  K.push({
+    id: 'alg-tb7', kind: 'algebra', topicId: 'alg-functions', num: '№ 40',
+    title: 'Сторона ромба на двух окружностях (пример 6 учебника)',
+    body: 'На каждой из двух окружностей с радиусами 5 и 12 лежат по три вершины ромба. Найдите его сторону.',
+    tags: ['учебник', 'теорема синусов', 'ромб', 'вспомогательный угол'],
+    given: 'Вершины \\(A, B, C\\) ромба на окружности \\(R_1 = 5\\), вершины \\(A, B, D\\) — на окружности \\(R_2 = 12\\).',
+    find: 'Сторона ромба \\(x\\).',
+    idea: 'Метод вспомогательного угла: \\(\\alpha = \\angle BAC\\), \\(\\beta = \\angle ABD\\), причём \\(\\alpha + \\beta = 90^\\circ\\). Теорема синусов для хорд.',
+    steps: [
+      { h: '1°', text: 'Для хорды \\(BC\\) (сторона \\(x\\)) на окружности \\(R_1\\): \\(\\sin\\alpha = \\dfrac{x}{2R_1} = \\dfrac{x}{10}\\).' },
+      { h: '2°', text: 'Для хорды \\(AD\\) (сторона \\(x\\)) на окружности \\(R_2\\): \\(\\sin\\beta = \\dfrac{x}{2R_2} = \\dfrac{x}{24}\\).' },
+      { h: '3°', text: 'Диагонали ромба перпендикулярны, поэтому \\(\\alpha + \\beta = 90^\\circ\\), то есть \\(\\sin\\beta = \\cos\\alpha\\).' },
+      { h: '4°', text: '\\(\\sin^2\\alpha + \\cos^2\\alpha = 1\\): \\(\\left(\\dfrac{x}{10}\\right)^2 + \\left(\\dfrac{x}{24}\\right)^2 = 1\\), откуда \\(x^2\\left(\\dfrac{1}{100} + \\dfrac{1}{576}\\right) = 1\\), \\(x = \\dfrac{120}{13}\\).' }
+    ],
+    answer: '\\(x = \\dfrac{120}{13}\\)',
+    verify: [function () { var x = 120 / 13; return Math.pow(x / 10, 2) + Math.pow(x / 24, 2) - 1; }]
+  });
+
+  K.push({
+    id: 'alg-tb8', kind: 'algebra', topicId: 'alg-quadratic', num: '№ 41',
+    title: 'Теорема косинусов: сторона по двум сторонам и углу (пример 1 учебника)',
+    body: 'Две стороны треугольника равны 2 и 11, а угол между ними равен 120°. Найдите третью сторону.',
+    tags: ['учебник', 'теорема косинусов', 'сторона'],
+    given: '\\(a = 2,\\; b = 11,\\; \\gamma = 120^\\circ\\).',
+    find: 'Сторона \\(c\\).',
+    idea: 'Теорема косинусов: \\(c^2 = a^2 + b^2 - 2ab\\cos\\gamma\\), \\(\\cos 120^\\circ = -\\tfrac12\\).',
+    steps: [
+      { h: '1°', text: '\\(c^2 = a^2 + b^2 - 2ab\\cos 120^\\circ = 4 + 121 - 2 \\cdot 2 \\cdot 11 \\cdot (-0{,}5) = 125 + 22 = 147\\).' },
+      { h: '2°', text: '\\(c = \\sqrt{147} = 7\\sqrt3\\).' }
+    ],
+    answer: '\\(c = 7\\sqrt3\\)',
+    verify: [function () { var c2 = 4 + 121 - 2 * 2 * 11 * Math.cos(120 * Math.PI / 180); return c2 - 147; }]
+  });
+
+  K.push({
+    id: 'alg-tb9', kind: 'algebra', topicId: 'alg-equations', num: '№ 42',
+    title: 'Формулаtangens polovinnogo uglia',
+    body: 'Известно, что \\(\\operatorname{tg}\\alpha = 0{,}75\\). Найдите \\(\\operatorname{tg}\\dfrac{\\alpha}{2}\\).',
+    tags: ['учебник', 'tangens', 'половинный угол'],
+    given: '\\(\\operatorname{tg}\\alpha = 0{,}75\\).',
+    find: '\\(\\operatorname{tg}\\dfrac{\\alpha}{2}\\).',
+    idea: 'Формула половинного угла: \\(\\operatorname{tg}\\dfrac{\\alpha}{2} = \\dfrac{\\sin\\alpha}{1 + \\cos\\alpha}\\) или через \\(\\operatorname{tg}\\alpha\\).',
+    steps: [
+      { h: '1°', text: 'Из \\(\\operatorname{tg}\\alpha = 0{,}75 = \\dfrac{3}{4}\\) (прямоугольный треугольник 3-4-5): \\(\\sin\\alpha = 0{,}6\\), \\(\\cos\\alpha = 0{,}8\\).' },
+      { h: '2°', text: '\\(\\operatorname{tg}\\dfrac{\\alpha}{2} = \\dfrac{\\sin\\alpha}{1 + \\cos\\alpha} = \\dfrac{0{,}6}{1{,}8} = \\dfrac{1}{3}\\).' },
+      { h: '3°', text: 'Проверка через формулу: \\(\\operatorname{tg}\\alpha = \\dfrac{2t}{1 - t^2}\\) при \\(t = \\tfrac13\\): \\(\\dfrac{2/3}{1 - 1/9} = \\dfrac{2/3}{8/9} = \\dfrac{3}{4}\\). ✓' }
+    ],
+    answer: '\\(\\dfrac{1}{3}\\)',
+    verify: [function () { var t = 1 / 3; return (2 * t) / (1 - t * t) - 0.75; }]
+  });
 })();
