@@ -279,6 +279,7 @@
       '<a class="tile" href="#/geometry"><div class="t-ic">△</div><h3>Геометрия</h3><p>Окружность, треугольники, движения, площади, координаты и векторы, стереометрия с 3D-моделями.</p><span class="cnt">' + GEO.topics.length + ' тем · ' + GEO.tasks.length + ' задач</span></a>' +
       '<a class="tile" href="#/formulas"><div class="t-ic">ƒ</div><h3>Формулы и калькуляторы</h3><p>Формулы с объяснением «почему так» и живым калькулятором.</p><span class="cnt">' + FORMULAS.length + ' формул</span></a>' +
       '<a class="tile" href="#/models"><div class="t-ic">✦</div><h3>Живые модели</h3><p>Чертежи, которые можно тянуть мышкой: теорема остаётся верной, проверка числом на экране.</p><span class="cnt">' + MODELS.length + ' моделей</span></a>' +
+      '<a class="tile" href="#/solve"><div class="t-ic">⚡</div><h3>Решатель</h3><p>Вставь условие — уравнение, неравенство, система, прогрессия или геометрия — и получи решение по шагам прямо в браузере.</p><span class="cnt">офлайн, без ключей</span></a>' +
       '</div>' +
       '<p class="small muted" style="text-align:center;margin-top:12px">' + esc(stats) + '</p>';
   }
@@ -438,6 +439,88 @@
       MODELS.map(function (m) { return modelCard(m); }).join('') + '</div>';
   }
 
+  /* ---------- решатель ---------- */
+  var SOLVE_EXAMPLES = [
+    'x^2 - 5x + 6 = 0',
+    '2x + 3 = 7',
+    'x^2 - 5x + 6 > 0',
+    '2x + y = 7 // x - y = 2',
+    'a1=3, d=5, n=10',
+    'треугольник 3 4 5, площадь',
+    'sqrt(16) + 5',
+    'x^4 - 5x^2 + 4 = 0'
+  ];
+  var KIND_LABEL = {
+    equation: 'уравнение', inequality: 'неравенство', system: 'система',
+    expr: 'выражение', geometry: 'геометрия', progression: 'прогрессия', word: 'задача'
+  };
+  function pageSolve() {
+    var q = sessionStorage.getItem('mlsolve') || '';
+    return '<div class="crumbs"><a href="#/">Поиск</a> · Решатель</div>' +
+      '<section class="solve-hero">' +
+      '<h1>Решатель задач</h1>' +
+      '<p class="sub">Вставь условие — решатель разберёт его по шагам. Уравнения, неравенства, системы, прогрессии, выражения и простая геометрия. Работает офлайн, прямо в браузере.</p>' +
+      '<div class="solve-box">' +
+      '<textarea id="sq" placeholder="Например: x^2 - 5x + 6 = 0  или  2x + y = 7 // x - y = 2" spellcheck="false">' + esc(q) + '</textarea>' +
+      '<div class="solve-actions">' +
+      '<button class="go" id="sgo">Решить</button>' +
+      '<span class="small muted">или <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="solve-ex">' + SOLVE_EXAMPLES.map(function (e) { return '<button data-se="' + esc(e) + '">' + esc(e) + '</button>'; }).join('') + '</div>' +
+      '<div class="solve-res" id="sres"></div>' +
+      '<p class="solve-cap">Пока решатель справляется с типовыми задачами 9 класса. Сложные олимпиадные задачи и задачи «на логику» — не его уровень: для них ищи похожие в библиотеке.</p>' +
+      '</section>';
+  }
+  function solveResultHtml(res, input) {
+    if (!res || !res.ok) {
+      var reason = (res && res.reason) || 'Не удалось распознать задачу.';
+      return '<div class="solve-err"><b>Не решено.</b> ' + rich(reason) + '</div>';
+    }
+    var h = '<div class="task">' +
+      '<div class="t-head">' +
+      '<span class="t-num">Решение</span>' +
+      '<span class="t-title">' + rich(res.title || 'Задача') + '</span>' +
+      '<span class="t-tags"><span class="badge kind-badge">' + esc(KIND_LABEL[res.kind] || res.kind) + '</span></span>' +
+      '</div>' +
+      '<div class="t-body"><b>Условие:</b> ' + rich(input) + '</div>';
+    (res.steps || []).forEach(function (s) {
+      if (typeof s === 'string') h += '<div class="solution"><div class="step">' + rich(s) + '</div></div>';
+      else h += '<div class="solution"><div class="step">' + (s.h ? '<b>' + rich(s.h) + '</b> ' : '') + rich(s.text || '') + '</div></div>';
+    });
+    if (res.answer) h += '<div class="solution"><div class="answer"><b>Ответ:</b> ' + rich(res.answer) + '</div></div>';
+    h += '<div class="t-tools"><a class="small" style="align-self:center" href="#/algebra">Похожее — в алгебре</a>' +
+      '<a class="small" style="align-self:center" href="#/geometry">Похожее — в геометрии</a></div>';
+    return h + '</div>';
+  }
+  function bindSolve() {
+    var ta = document.getElementById('sq');
+    var res = document.getElementById('sres');
+    if (!ta) return;
+    function run() {
+      var q = ta.value.trim();
+      sessionStorage.setItem('mlsolve', q);
+      if (!q) { res.innerHTML = ''; return; }
+      if (!window.Solver || !window.Solver.solve) {
+        res.innerHTML = '<div class="solve-err">Решатель ещё загружается. Обнови страницу.</div>';
+        return;
+      }
+      var out;
+      try { out = window.Solver.solve(q); }
+      catch (e) { out = { ok: false, reason: 'Внутренняя ошибка решателя: ' + (e && e.message ? e.message : e) }; }
+      res.innerHTML = solveResultHtml(out, q);
+      typeset();
+    }
+    document.getElementById('sgo').addEventListener('click', run);
+    ta.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
+    });
+    app.querySelectorAll('[data-se]').forEach(function (b) {
+      b.addEventListener('click', function () { ta.value = b.getAttribute('data-se'); run(); ta.focus(); });
+    });
+    if (ta.value) run();
+  }
+
   /* ---------- роутер ---------- */
   var activeRoute = 'home';
   function setNav(r) {
@@ -462,11 +545,13 @@
     else if (page === 'task') { var t2 = BYID[parts[1]]; setNav(t2 && t2.kind === 'geometry' ? 'geometry' : 'algebra'); html = pageTask(parts[1]); }
     else if (page === 'formulas') { setNav('formulas'); html = pageFormulas(); }
     else if (page === 'models') { setNav('models'); html = pageModels(); }
+    else if (page === 'solve') { setNav('solve'); html = pageSolve(); }
     else { setNav('home'); html = '<p>Страница не найдена. <a href="#/">На главную</a></p>'; }
     app.innerHTML = html;
     window.scrollTo(0, 0);
     if (page === '' || page === 'home') bindHome();
     if (page === 'formulas') bindFormulas();
+    if (page === 'solve') bindSolve();
     mountModels();
     typeset();
   }
