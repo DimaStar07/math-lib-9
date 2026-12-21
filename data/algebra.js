@@ -1715,4 +1715,53 @@ window.ALG = { topics: [], tasks: [] };
       return (!found && 1001 % 7 === 0) ? 0 : 1;
     }]
   });
+
+  K.push({
+    id: 'alg-mz42', kind: 'algebra', topicId: 'alg-progressions', num: '№ 84',
+    title: 'Сумма k·k! (Мерзляк, пример 4)',
+    body: 'Найдите сумму \(1 \cdot 1! + 2 \cdot 2! + 3 \cdot 3! + \ldots + n \cdot n!\).',
+    tags: ['Мерзляк', 'сумма', 'факториал', 'телескопическая сумма'],
+    given: '\(\sum_{k=1}^{n} k \cdot k!\).',
+    find: 'Замкнутая формула.',
+    idea: '\(k \cdot k! = (k+1)! - k!\) — телескопическая сумма.',
+    steps: [
+      { h: '1°', text: '\(k \cdot k! = (k+1) \cdot k! - k! = (k+1)! - k!\).' },
+      { h: '2°', text: 'Сумма telescoping: \((2! - 1!) + (3! - 2!) + \ldots + ((n+1)! - n!) = (n+1)! - 1\).' }
+    ],
+    answer: '\((n+1)! - 1\)',
+    verify: [function () {
+      function fact(n) { var r = 1; for (var i = 2; i <= n; i++) r *= i; return r; }
+      var ok = true;
+      for (var n = 1; n <= 6; n++) {
+        var s = 0;
+        for (var k = 1; k <= n; k++) s += k * fact(k);
+        if (Math.abs(s - (fact(n + 1) - 1)) > 1e-9) ok = false;
+      }
+      return ok ? 0 : 1;
+    }]
+  });
+
+  K.push({
+    id: 'alg-mz43', kind: 'algebra', topicId: 'alg-progressions', num: '№ 85',
+    title: 'Сумма дроби с разложением на простейшие (Мерзляк, пример 6)',
+    body: 'Найдите сумму \(\dfrac{1}{2 \cdot 3} + \dfrac{1}{3 \cdot 4} + \ldots + \dfrac{1}{(n+1)(n+2)}\).',
+    tags: ['Мерзляк', 'сумма', 'дробь', 'телескопическая сумма'],
+    given: '\(\sum_{k=1}^{n} \dfrac{1}{(k+1)(k+2)}\).',
+    find: 'Замкнутая формула.',
+    idea: '\(\dfrac{1}{(k+1)(k+2)} = \dfrac{1}{k+1} - \dfrac{1}{k+2}\) — телескоп.',
+    steps: [
+      { h: '1°', text: '\(\dfrac{1}{(k+1)(k+2)} = \dfrac{1}{k+1} - \dfrac{1}{k+2}\).' },
+      { h: '2°', text: 'Сумма: \(\left(\dfrac{1}{2} - \dfrac{1}{3}\right) + \left(\dfrac{1}{3} - \dfrac{1}{4}\right) + \ldots = \dfrac{1}{2} - \dfrac{1}{n+2} = \dfrac{n}{2(n+2)}\).' }
+    ],
+    answer: '\(\dfrac{n}{2(n+2)}\)',
+    verify: [function () {
+      var ok = true;
+      for (var n = 1; n <= 8; n++) {
+        var s = 0;
+        for (var k = 1; k <= n; k++) s += 1 / ((k + 1) * (k + 2));
+        if (Math.abs(s - n / (2 * (n + 2))) > 1e-12) ok = false;
+      }
+      return ok ? 0 : 1;
+    }]
+  });
 })();
