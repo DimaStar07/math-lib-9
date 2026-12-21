@@ -1643,5 +1643,64 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(ang - Math.atan(3) * 180 / Math.PI);
     }]
   });
+
+  K.push({
+    id: 'geo-o47', kind: 'geometry', topicId: 'geo-olymp', num: '№ 67',
+    title: 'Отношение диагоналей вписанного четырёхугольника',
+    body: 'Два противоположных угла четырёхугольника прямые, а третий равен \\(45^\\circ\\). Найдите отношение диагоналей этого четырёхугольника.',
+    tags: ['учебник', 'вписанный четырёхугольник', 'теорема синусов', 'диагонали'],
+    given: '\\(\\angle A = \\angle C = 90^\\circ\\), \\(\\angle D = 45^\\circ\\).',
+    find: '\\(\\tfrac{BD}{AC}\\).',
+    idea: '\\(\\angle A + \\angle C = 180^\\circ \\Rightarrow\\) четырёхугольник вписан в окружность. Диагонали — хорды; применим теорему синусов для хорд: хорда \\(= 2R\\sin\\)(угла, опирающегося на неё).',
+    steps: [
+      { h: '1°', text: '\\(\\angle A + \\angle C = 180^\\circ \\Rightarrow ABCD\\) — вписанный четырёхугольник (признак). Пусть \\(R\\) — радиус описанной окружности.' },
+      { h: '2°', text: 'Хорда \\(AC\\) опирается на угол \\(D = 45^\\circ\\): \\(AC = 2R\\sin 45^\\circ\\). Хорда \\(BD\\) опирается на прямой угол \\(A\\): \\(BD = 2R\\sin 90^\\circ = 2R\\).' },
+      { h: '3°', text: '\\(\\tfrac{BD}{AC} = \\tfrac{2R}{2R\\sin 45^\\circ} = \\tfrac{1}{\\sin 45^\\circ} = \\sqrt{2} \\approx 1{,}414\\) ✓.' }
+    ],
+    answer: '\\(\\tfrac{BD}{AC} = \\sqrt{2}\\)',
+    verify: [function () {
+      return Math.abs(1 / Math.sin(45 * Math.PI / 180) - Math.sqrt(2));
+    }]
+  });
+
+  K.push({
+    id: 'geo-o48', kind: 'geometry', topicId: 'geo-olymp', num: '№ 68',
+    title: 'Точные значения синусов 30°, 45°, 60°',
+    body: 'Выведите точные значения \\(\\sin 30^\\circ\\), \\(\\sin 45^\\circ\\), \\(\\sin 60^\\circ\\) из равнобедренного и прямоугольного треугольников.',
+    tags: ['учебник', 'тригонометрия', 'точные значения'],
+    given: 'Равнобедренный прямоугольный треугольник (45°-45°-90°) и равнобедренный треугольник с углом 60° ( equilateral, разрезанный пополам).',
+    find: '\\(\\sin 30^\\circ, \\sin 45^\\circ, \\sin 60^\\circ\\).',
+    idea: '\\(\\sin 45^\\circ\\): в равнобедренном прямоугольном треугольнике с катетами 1 гипотенуза \\(\\sqrt{2}\\), \\(\\sin 45^\\circ = \\tfrac{1}{\\sqrt{2}} = \\tfrac{\\sqrt{2}}{2}\\). \\(\\sin 60^\\circ\\): в равностороннем треугольнике со стороной 2 высота \\(\\sqrt{3}\\), \\(\\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2}\\). \\(\\sin 30^\\circ = \\cos 60^\\circ = \\tfrac{1}{2}\\).',
+    steps: [
+      { h: '1°', text: '\\(\\triangle\\) с катетами 1, 1: гипотенуза \\(\\sqrt{2}\\), \\(\\sin 45^\\circ = \\tfrac{1}{\\sqrt{2}} = \\tfrac{\\sqrt{2}}{2}\\).' },
+      { h: '2°', text: 'Равносторонний треугольник со стороной 2: высота \\(\\sqrt{3}\\), \\(\\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2}\\).' },
+      { h: '3°', text: '\\(\\sin 30^\\circ = \\tfrac{1}{2}\\) (из \\(\\triangle\\) 30-60-90 или \\(\\sin 30^\\circ = \\cos 60^\\circ\\)). Проверка: \\(\\sin^2 + \\cos^2 = 1\\) для каждого ✓.' }
+    ],
+    answer: '\\(\\sin 30^\\circ = \\tfrac{1}{2}\\), \\(\\sin 45^\\circ = \\tfrac{\\sqrt{2}}{2}\\), \\(\\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2}\\)',
+    verify: [function () {
+      var d = Math.PI / 180;
+      return Math.abs(Math.sin(30 * d) - 0.5) + Math.abs(Math.sin(45 * d) - Math.sqrt(2) / 2) + Math.abs(Math.sin(60 * d) - Math.sqrt(3) / 2);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o49', kind: 'geometry', topicId: 'geo-olymp', num: '№ 69',
+    title: 'Формула синуса двойного угла',
+    body: 'Выведите формулу \\(\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha\\) и проверьте при \\(\\alpha = 30^\\circ\\).',
+    tags: ['учебник', 'тригонометрия', 'двойной угол'],
+    given: 'Формула сложения: \\(\\sin(x+y) = \\sin x\\cos y + \\cos x\\sin y\\).',
+    find: '\\(\\sin 2\\alpha\\).',
+    idea: 'Положить \\(x = y = \\alpha\\) в формулу сложения.',
+    steps: [
+      { h: '1°', text: '\\(\\sin(\\alpha + \\alpha) = \\sin\\alpha\\cos\\alpha + \\cos\\alpha\\sin\\alpha = 2\\sin\\alpha\\cos\\alpha\\). \\(\\blacksquare\\)' },
+      { h: '2°', text: 'Проверка (\\(\\alpha = 30^\\circ\\)): \\(\\sin 60^\\circ = 2\\sin 30^\\circ\\cos 30^\\circ = 2\\cdot\\tfrac{1}{2}\\cdot\\tfrac{\\sqrt{3}}{2} = \\tfrac{\\sqrt{3}}{2}\\) ✓.' },
+      { h: '3°', text: 'Аналогично \\(\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha\\) и \\(\\tan 2\\alpha = \\tfrac{2\\tan\\alpha}{1 - \\tan^2\\alpha}\\).' }
+    ],
+    answer: '\\(\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha\\)',
+    verify: [function () {
+      var d = Math.PI / 180;
+      return Math.abs(Math.sin(60 * d) - 2 * Math.sin(30 * d) * Math.cos(30 * d));
+    }]
+  });
 })();
 
