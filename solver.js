@@ -423,7 +423,7 @@
 
   function fmtRoot(r) {
     if (r.type === 'rat') {
-      return r.num != null ? frac(r.num, r.den) : fmtRat(r.v);
+      return r.num != null ? fracSimple(r.num, r.den) : fmtRat(r.v);
     }
     if (r.type === 'rad') return fmtSurdRoot(r);
     return fmtRat(r.v);
@@ -865,6 +865,17 @@
     if (!(baseNum > 0) || Math.abs(baseNum - 1) < 1e-12) return null;
     if (bVal <= 0) {
       return { base: pow.baseStr, noSolution: true, note: 'Степень с положительным основанием всегда положительна, а правая часть ' + fmtNum(bVal) + ' ≤ 0 ⇒ решений нет.' };
+    }
+    // 2a) основание и правая часть — степени одного простого числа: 4^x = 8 ⇒ 2^{2x} = 2^3
+    var p1 = primitiveBase(baseNum);
+    if (p1) {
+      var p2 = primitiveBase(bVal);
+      if (p2 && p2.p === p1.p) {
+        var pc = polySub(polyScale(expPoly, p1.k), [p2.k]);
+        var pnote = 'Приведём к общему основанию ' + p1.p + ': ' + pow.baseStr + '^{' + pow.exp + '} = ' + p1.p + '^{' + p1.k + '\\cdot(' + pow.exp + ')} = ' + p1.p + '^{' + p1.k + '\\cdot ' + pow.exp + '}; ' +
+          fmtNum(bVal) + ' = ' + p1.p + '^{' + p2.k + '}. Основания равны ⇒ показатели равны: ' + p1.k + '\\cdot ' + pow.exp + ' = ' + p2.k + '.';
+        return { base: String(p1.p), p: pc, note: pnote };
+      }
     }
     var kInt = intLog(baseNum, bVal);
     var note2, rhsVal;
