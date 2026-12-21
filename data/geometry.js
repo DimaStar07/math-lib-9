@@ -1451,5 +1451,66 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(PQ - a / 2) + Math.abs(P.y - Q.y);
     }]
   });
+
+  K.push({
+    id: 'geo-o38', kind: 'geometry', topicId: 'geo-olymp', num: '№ 58',
+    title: 'Высота прямоугольного треугольника через катет и угол',
+    body: 'Гипотенуза прямоугольного треугольника равна \\(c\\), один острый угол равен \\(\\alpha\\). Найдите высоту, опущенную на гипотенузу. Проверьте при \\(c = 1\\), \\(\\alpha = 30^\\circ\\).',
+    tags: ['учебник', 'прямоугольный треугольник', 'высота', 'тригонометрия'],
+    given: '\\(\\angle C = 90^\\circ\\), \\(AB = c\\), \\(\\angle A = \\alpha\\), \\(CH \\perp AB\\).',
+    find: '\\(CH\\).',
+    idea: '\\(CH = AC \\sin\\alpha\\), где \\(AC = c\\cos\\alpha\\) — катет при углу \\(\\alpha\\). Значит \\(CH = c\\sin\\alpha\\cos\\alpha\\).',
+    steps: [
+      { h: '1°', text: 'Катет \\(AC = AB\\cos\\alpha = c\\cos\\alpha\\).' },
+      { h: '2°', text: 'В \\(\\triangle ACH\\): \\(\\angle A = \\alpha\\), гипотенуза \\(AC\\), поэтому \\(CH = AC\\sin\\alpha = c\\sin\\alpha\\cos\\alpha\\). При \\(c = 1\\): \\(CH = \\sin\\alpha\\cos\\alpha = \\tfrac{1}{2}\\sin 2\\alpha\\).' },
+      { h: '3°', text: 'Проверка (\\(c=1\\), \\(\\alpha=30^\\circ\\)): \\(CH = \\sin 30^\\circ\\cos 30^\\circ = 0{,}5 \\cdot \\tfrac{\\sqrt{3}}{2} = \\tfrac{\\sqrt{3}}{4} \\approx 0{,}433\\) ✓.' }
+    ],
+    answer: '\\(CH = c\\sin\\alpha\\cos\\alpha\\); при \\(c=1,\\ \\alpha=30^\\circ\\): \\(\\tfrac{\\sqrt{3}}{4}\\)',
+    verify: [function () {
+      var a = 30 * Math.PI / 180;
+      return Math.abs(Math.sin(a) * Math.cos(a) - Math.sqrt(3) / 4);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o39', kind: 'geometry', topicId: 'geo-olymp', num: '№ 59',
+    title: 'Золотое сечение',
+    body: 'Отрезок делят в золотом сечении, если отношение большего к меньшему равно отношению всего отрезка к большему. Найдите это отношение \\(\\varphi\\) и проверьте, что \\(\\varphi^2 = \\varphi + 1\\).',
+    tags: ['учебник', 'золотое сечение', 'пропорция'],
+    given: '\\(\\tfrac{a+b}{a} = \\tfrac{a}{b}\\), где \\(a > b > 0\\).',
+    find: '\\(\\varphi = \\tfrac{a}{b}\\).',
+    idea: 'Пусть \\(\\varphi = \\tfrac{a}{b}\\). Тогда \\(\\tfrac{a+b}{a} = 1 + \\tfrac{b}{a} = 1 + \\tfrac{1}{\\varphi}\\). Приравнивая к \\(\\varphi\\), получаем квадратное уравнение.',
+    steps: [
+      { h: '1°', text: '\\(\\varphi = 1 + \\tfrac{1}{\\varphi} \\Rightarrow \\varphi^2 = \\varphi + 1 \\Rightarrow \\varphi^2 - \\varphi - 1 = 0\\).' },
+      { h: '2°', text: '\\(\\varphi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618\\) (берём положительный корень). Проверка: \\(\\varphi^2 = \\tfrac{3 + \\sqrt{5}}{2} \\approx 2{,}618\\); \\(\\varphi + 1 = \\tfrac{3 + \\sqrt{5}}{2}\\) ✓.' },
+      { h: '3°', text: 'Золотой треугольник (углы \\(36^\\circ, 72^\\circ, 72^\\circ\\)) имеет отношение боковой стороны к основанию, равное \\(\\varphi\\).' }
+    ],
+    answer: '\\(\\varphi = \\tfrac{1 + \\sqrt{5}}{2} \\approx 1{,}618\\)',
+    verify: [function () {
+      var phi = (1 + Math.sqrt(5)) / 2;
+      return Math.abs(phi * phi - phi - 1);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o40', kind: 'geometry', topicId: 'geo-olymp', num: '№ 60',
+    title: 'Медиана к основанию равнобедренного треугольника',
+    body: 'Основание равнобедренного треугольника равно 2. Найдите боковую сторону, если медиана, проведённая к основанию, равна 5.',
+    tags: ['учебник', 'равнобедренный треугольник', 'медиана'],
+    given: '\\(BC = 2\\) (основание), \\(m_a = 5\\) (медиана к основанию).',
+    find: '\\(AB = AC = b\\).',
+    idea: 'В равнобедренном треугольнике медиана к основанию — также высота. По теореме Пифагора: \\(b^2 = \\left(\\tfrac{BC}{2}\\right)^2 + m_a^2\\).',
+    steps: [
+      { h: '1°', text: 'Медиана к основанию в равнобедренном треугольнике — высота (свойство, доказанное ранее). Половина основания: \\(1\\).' },
+      { h: '2°', text: '\\(b^2 = 1^2 + 5^2 = 26 \\Rightarrow b = \\sqrt{26} \\approx 5{,}099\\).' },
+      { h: '3°', text: 'Проверка по формуле медианы: \\(m_a^2 = \\tfrac{2b^2 + 2b^2 - BC^2}{4} = \\tfrac{4 \\cdot 26 - 4}{4} = \\tfrac{100}{4} = 25\\Rightarrow m_a = 5\\) ✓.' }
+    ],
+    answer: '\\(\\sqrt{26} \\approx 5{,}099\\)',
+    verify: [function () {
+      var b = Math.sqrt(1 + 25);
+      var m2 = (2 * b * b + 2 * b * b - 4) / 4;
+      return Math.abs(b - Math.sqrt(26)) + Math.abs(m2 - 25);
+    }]
+  });
 })();
 
