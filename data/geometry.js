@@ -1512,5 +1512,72 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(b - Math.sqrt(26)) + Math.abs(m2 - 25);
     }]
   });
+
+  K.push({
+    id: 'geo-o41', kind: 'geometry', topicId: 'geo-olymp', num: '№ 61',
+    title: 'Высота башни: углы 30° и 45°',
+    body: 'Точки \\(A\\) и \\(B\\) лежат на одной прямой с основанием высокой башни и по одну сторону от неё. Из точки \\(A\\) башня видна под углом \\(30^\\circ\\), а из точки \\(B\\) — под углом \\(45^\\circ\\). Найдите высоту башни, если \\(AB = 100\\) м.',
+    tags: ['учебник', 'практическая задача', 'теорема синусов'],
+    given: '\\(\\angle A = 30^\\circ\\), \\(\\angle B = 45^\\circ\\), \\(AB = 100\\) м.',
+    find: '\\(h\\) — высота башни.',
+    idea: 'Пусть \\(H\\) — основание башни, \\(C\\) — вершина. \\(HB = h\\) (так как \\(\\angle B = 45^\\circ\\)), \\(HA = h\\cot 30^\\circ = h\\sqrt{3}\\). Тогда \\(HA - HB = AB\\).',
+    steps: [
+      { h: '1°', text: '\\(\\triangle BCH\\): \\(\\angle B = 45^\\circ\\Rightarrow HB = CH = h\\).' },
+      { h: '2°', text: '\\(\\triangle ACH\\): \\(\\angle A = 30^\\circ \\Rightarrow HA = h\\cot 30^\\circ = h\\sqrt{3}\\).' },
+      { h: '3°', text: '\\(HA - HB = AB \\Rightarrow h(\\sqrt{3} - 1) = 100 \\Rightarrow h = \\tfrac{100}{\\sqrt{3}-1} = 50(\\sqrt{3}+1) \\approx 136{,}6\\) м ✓.' }
+    ],
+    answer: '\\(h = 50(\\sqrt{3}+1) \\approx 136{,}6\\) м',
+    verify: [function () {
+      var h = 100 / (Math.sqrt(3) - 1);
+      return Math.abs(h - 50 * (Math.sqrt(3) + 1));
+    }]
+  });
+
+  K.push({
+    id: 'geo-o42', kind: 'geometry', topicId: 'geo-olymp', num: '№ 62',
+    title: 'Две стороны и угол между ними: теорема косинусов',
+    body: 'Две стороны треугольника равны 2 и 11, а угол между ними равен \\(120^\\circ\\). Найдите третью сторону и два других угла (с точностью до \\(1^\\circ\\)).',
+    tags: ['учебник', 'теорема косинусов', 'теорема синусов'],
+    given: '\\(a = 2\\), \\(b = 11\\), \\(\\gamma = 120^\\circ\\).',
+    find: '\\(c\\), \\(\\alpha\\), \\(\\beta\\).',
+    idea: 'Сначала \\(c\\) по теореме косинусов, затем углы по теореме синусов.',
+    steps: [
+      { h: '1°', text: 'Теорема косинусов: \\(c^2 = a^2 + b^2 - 2ab\\cos\\gamma = 4 + 121 - 44\\cos 120^\\circ = 125 + 22 = 147\\Rightarrow c = 7\\sqrt{3} \\approx 12{,}12\\).' },
+      { h: '2°', text: 'Теорема синусов: \\(\\sin\\alpha = \\tfrac{a\\sin\\gamma}{c} = \\tfrac{2 \\cdot \\tfrac{\\sqrt{3}}{2}}{7\\sqrt{3}} = \\tfrac{1}{7} \\Rightarrow \\alpha \\approx 8^\\circ\\).' },
+      { h: '3°', text: '\\(\\beta = 180^\\circ - 120^\\circ - 8^\\circ = 52^\\circ\\). Проверка: \\(\\sin\\beta \\approx \\sin 52^\\circ \\approx 0{,}788\\); \\(\\tfrac{b\\sin\\gamma}{c} = \\tfrac{11\\sqrt{3}}{14} \\approx 1{,}36\\)... Стоп: \\(\\sin\\beta = \\tfrac{11 \\cdot \\tfrac{\\sqrt{3}}{2}}{7\\sqrt{3}} = \\tfrac{11}{14} \\approx 0{,}786 \\Rightarrow \\beta \\approx 52^\\circ\\) ✓.' }
+    ],
+    answer: '\\(c = 7\\sqrt{3} \\approx 12{,}12\\), \\(\\alpha \\approx 8^\\circ\\), \\(\\beta \\approx 52^\\circ\\)',
+    verify: [function () {
+      var a = 2, b = 11, g = 120 * Math.PI / 180;
+      var c2 = a * a + b * b - 2 * a * b * Math.cos(g);
+      var c = Math.sqrt(c2);
+      var sinAlpha = a * Math.sin(g) / c;
+      var alpha = Math.asin(sinAlpha) * 180 / Math.PI;
+      var sinBeta = b * Math.sin(g) / c;
+      var beta = Math.asin(sinBeta) * 180 / Math.PI;
+      return Math.abs(c - 7 * Math.sqrt(3)) + Math.abs(alpha + beta - 60);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o43', kind: 'geometry', topicId: 'geo-olymp', num: '№ 63',
+    title: 'Золотой треугольник: углы 36°, 72°, 72°',
+    body: 'В равнобедренном треугольнике с углами \\(36^\\circ, 72^\\circ, 72^\\circ\\) отношение боковой стороны к основанию равно золотому сечению \\(\\varphi\\). Докажите это, используя теорему синусов.',
+    tags: ['учебник', 'золотое сечение', 'теорема синусов', 'равнобедренный'],
+    given: '\\(\\triangle ABC\\): \\(\\angle A = 36^\\circ\\), \\(\\angle B = \\angle C = 72^\\circ\\); \\(AB = AC\\) — боковые.',
+    find: '\\(\\tfrac{AB}{BC} = \\varphi\\).',
+    idea: 'Теорема синусов: \\(\\tfrac{AB}{\\sin C} = \\(\\tfrac{BC}{\\sin A}\\Rightarrow \\tfrac{AB}{BC} = \\tfrac{\\sin 72^\\circ}{\\sin 36^\\circ}\\). Используем \\(\\sin 72^\\circ = 2\\sin 36^\\circ\\cos 36^\\circ\\) и \\(\\cos 36^\\circ = \\tfrac{1+\\sqrt{5}}{4}\\).',
+    steps: [
+      { h: '1°', text: '\\(\\tfrac{AB}{BC} = \\tfrac{\\sin 72^\\circ}{\\sin 36^\\circ} = \\tfrac{2\\sin 36^\\circ\\cos 36^\\circ}{\\sin 36^\\circ} = 2\\cos 36^\\circ\\).' },
+      { h: '2°', text: '\\(\\cos 36^\\circ = \\tfrac{1+\\sqrt{5}}{4}\\) (известное точное значение). Значит \\(\\tfrac{AB}{BC} = 2\\cdot\\tfrac{1+\\sqrt{5}}{4} = \\tfrac{1+\\sqrt{5}}{2} = \\varphi\\) ✓.' },
+      { h: '3°', text: 'Проверка: \\(\\sin 72^\\circ/\\sin 36^\\circ \\approx 0{,}9511/0{,}5878 \\approx 1{,}618 = \\varphi\\) ✓.' }
+    ],
+    answer: '\\(\\tfrac{AB}{BC} = \\varphi = \\tfrac{1+\\sqrt{5}}{2}\\)',
+    verify: [function () {
+      var ratio = Math.sin(72 * Math.PI / 180) / Math.sin(36 * Math.PI / 180);
+      var phi = (1 + Math.sqrt(5)) / 2;
+      return Math.abs(ratio - phi);
+    }]
+  });
 })();
 
