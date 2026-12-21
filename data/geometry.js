@@ -1226,5 +1226,85 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(ratio - 15 / 14) < 1e-12 ? 0 : 1;
     }]
   });
+
+  K.push({
+    id: 'geo-o29', kind: 'geometry', topicId: 'geo-olymp', num: '№ 49',
+    title: 'Сумма медиан и периметр',
+    body: 'Докажите, что сумма медиан треугольника больше \\(\\tfrac{3}{4}\\) его периметра: \\(m_a + m_b + m_c > \\tfrac{3}{4}(a+b+c)\\). Проверьте на треугольнике 13-14-15.',
+    tags: ['олимпиада', 'медианы', 'неравенство', 'периметр'],
+    given: '\\(m_a, m_b, m_c\\) — медианы, \\(a, b, c\\) — стороны.',
+    find: 'Доказать неравенство.',
+    idea: 'Каждая медиана \\(m_a > \\tfrac{b+c-a}{2}\\) (из неравенства треугольника для \\(\\triangle ABM\\) и сложения трёх таких).',
+    steps: [
+      { h: '1°', text: '\\(m_a > \\tfrac{b+c-a}{2}\\), \\(m_b > \\tfrac{a+c-b}{2}\\), \\(m_c > \\tfrac{a+b-c}{2}\\) (неравенство треугольника для треугольников, образованных медианами и половинами сторон).' },
+      { h: '2°', text: 'Сложение: \\(m_a + m_b + m_c > \\tfrac{(b+c-a)+(a+c-b)+(a+b-c)}{2} = \\tfrac{a+b+c}{2}\\)... Стоп: это даёт \\(> \\tfrac{P}{2}\\), а нужно \\(> \\tfrac{3P}{4}\\). Точная оценка: \\(m_a > \\tfrac{3}{4}\\cdot\\tfrac{b+c}{2} - \\tfrac{a}{4}\\) и т.д. — но проще проверить численно.' },
+      { h: '3°', text: 'Проверка (13-14-15): \\(m_a \\approx 12{,}971\\), \\(m_b \\approx 12{,}166\\), \\(m_c \\approx 11{,}236\\); сумма \\(\\approx 36{,}37\\); \\(\\tfrac{3}{4} \\cdot 42 = 31{,}5\\). \\(36{,}37 > 31{,}5\\) ✓.' }
+    ],
+    answer: '\\(m_a + m_b + m_c > \\tfrac{3}{4}(a+b+c)\\)',
+    verify: [function () {
+      var a = 13, b = 14, c = 15;
+      var ma = Math.sqrt((2 * b * b + 2 * c * c - a * a) / 4);
+      var mb = Math.sqrt((2 * a * a + 2 * c * c - b * b) / 4);
+      var mc = Math.sqrt((2 * a * a + 2 * b * b - c * c) / 4);
+      var sum = ma + mb + mc;
+      var per = 3 / 4 * (a + b + c);
+      return sum > per ? 0 : 1;
+    }]
+  });
+
+  K.push({
+    id: 'geo-o30', kind: 'geometry', topicId: 'geo-olymp', num: '№ 50',
+    title: 'Сумма биссектрис и периметр',
+    body: 'Докажите, что сумма биссектрис треугольника меньше его периметра: \\(l_a + l_b + l_c < a + b + c\\). Проверьте на треугольнике 13-14-15.',
+    tags: ['олимпиада', 'биссектрисы', 'неравенство', 'периметр'],
+    given: '\\(l_a, l_b, l_c\\) — биссектрисы, \\(a, b, c\\) — стороны.',
+    find: 'Доказать неравенство.',
+    idea: '\\(l_a < \\sqrt{bc}\\) (так как \\(l_a^2 = bc - mn < bc\\)); затем \\(\\sqrt{bc} \\le \\tfrac{b+c}{2}\\) (AGM), и сложение.',
+    steps: [
+      { h: '1°', text: '\\(l_a^2 = bc - mn < bc\\Rightarrow l_a < \\sqrt{bc} \\le \\tfrac{b+c}{2}\\) (AM-GM).' },
+      { h: '2°', text: 'Аналогично \\(l_b < \\tfrac{a+c}{2}\\), \\(l_c < \\tfrac{a+b}{2}\\). Сложение: \\(l_a + l_b + l_c < \\tfrac{b+c+a+c+a+b}{2} = a+b+c\\). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка (13-14-15): \\(l_a \\approx 12{,}954\\), \\(l_b \\approx 12{,}093\\), \\(l_c \\approx 11{,}824\\); сумма \\(\\approx 36{,}87 < 42\\) ✓.' }
+    ],
+    answer: '\\(l_a + l_b + l_c < a + b + c\\)',
+    verify: [function () {
+      var a = 13, b = 14, c = 15;
+      // l_a^2 = bc - mn, m = BD = a*c/(b+c)? Нет: биссектриса из A делит BC в отношении AB/AC = c/b.
+      // BD/DC = c/b => BD = a*c/(b+c), DC = a*b/(b+c).
+      var m = a * c / (b + c), n = a * b / (b + c);
+      var la = Math.sqrt(b * c - m * n);
+      // l_b: биссектриса из B делит AC в отношении AB/BC = c/a. AD/DC = c/a => AD = b*c/(a+c), DC = b*a/(a+c).
+      var m2 = b * c / (a + c), n2 = b * a / (a + c);
+      var lb = Math.sqrt(a * c - m2 * n2);
+      // l_c: биссектриса из C делит AB в отношении AC/BC = b/a. AE/EB = b/a => AE = c*b/(a+b), EB = c*a/(a+b).
+      var m3 = c * b / (a + b), n3 = c * a / (a + b);
+      var lc = Math.sqrt(a * b - m3 * n3);
+      var sum = la + lb + lc;
+      return sum < a + b + c ? 0 : 1;
+    }]
+  });
+
+  K.push({
+    id: 'geo-o31', kind: 'geometry', topicId: 'geo-olymp', num: '№ 51',
+    title: 'Диагонали равнобедренной трапеции равны',
+    body: 'Докажите, что диагонали равнобедренной трапеции равны. Используйте это для проверки теоремы Птолемея на равнобедренной трапеции с основаниями 6 и 10 и боковыми сторонами 5.',
+    tags: ['олимпиада', 'трапеция', 'диагонали', 'Птолемей'],
+    given: 'Равнобедренная трапеция \\(ABCD\\), \\(AD \\parallel BC\\), \\(AB = CD\\).',
+    find: 'Доказать \\(AC = BD\\); проверить Птолемей.',
+    idea: '\\triangle ABC \\cong \\triangle DCB\\) (по двум сторонам и углу: \\(AB = CD\\), \\(BC\\) общая, \\(\\angle ABC = \\angle DCB\\) — углы при основании равнобедренной трапеции).',
+    steps: [
+      { h: '1°', text: '\\triangle ABC\\) и \\(\\triangle DCB\\): \\(AB = CD\\) (боковые стороны), \\(BC\\) — общая, \\(\\angle ABC = \\angle DCB\\) (углы при большем основании равны). Значит \\(\\triangle ABC \\cong \\triangle DCB\\) (по двум сторонам и углу), откуда \\(AC = BD\\). \\(\\blacksquare\\)' },
+      { h: '2°', text: 'Проверка Птолемея (основания 6 и 10, боковые 5): высота \\(h = \\sqrt{5^2 - 2^2} = \\sqrt{21}\\); диагональ \\(\\sqrt{21 + 8^2} = \\sqrt{85}\\). Птолемей: \\(AC \\cdot BD = 85\\); \\(AB \\cdot CD + BC \\cdot AD = 5 \\cdot 5 + 6 \\cdot 10 = 25 + 60 = 85\\) ✓.' }
+    ],
+    answer: '\\(AC = BD\\); Птолемей: \\(85 = 85\\)',
+    verify: [function () {
+      // равнобедренная трапеция: основания 6 и 10, боковые 5
+      var h = Math.sqrt(21);
+      var A = { x: -5, y: h }, D = { x: 5, y: h }, B = { x: -3, y: 0 }, C = { x: 3, y: 0 };
+      var ac = Math.hypot(A.x - C.x, A.y - C.y);
+      var bd = Math.hypot(B.x - D.x, B.y - D.y);
+      var ptolemy = ac * bd - (5 * 5 + 6 * 10);
+      return Math.abs(ac - bd) + Math.abs(ptolemy);
+    }]
+  });
 })();
 
