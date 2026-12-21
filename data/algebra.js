@@ -846,6 +846,35 @@ window.ALG = { topics: [], tasks: [] };
     verify: [function () { var t = 1 / 3; return (2 * t) / (1 - t * t) - 0.75; }]
   });
 
+  K.push({
+    id: 'alg-tb10', kind: 'algebra', topicId: 'alg-functions', num: '№ 42а',
+    title: 'Дерево на склоне (пример 1 учебника)',
+    body: 'Человек на склоне холма увидел внизу дерево под углом 45° к поверхности склона. Спустившись по склону на 54 м, он оказался возле дерева. Найдите примерную высоту дерева, если угол склона 15°.',
+    tags: ['учебник', 'теорема синусов', 'практика', 'склон'],
+    given: '\\(CK = 54\\) м (вдоль склона), угол зрения 45°, угол склона 15°.',
+    find: 'Высота дерева \\(KD\\).',
+    idea: 'Треугольник \\(CDK\\): угол при \\(C\\) равен 45°, при \\(K\\) — 75° (вертикальный к углу 90° − 15°), значит при \\(D\\) — 60°. Теорема синусов.',
+    steps: [
+      { h: '1°', text: 'Угол \\(AKH = 90° - 15° = 75°\\); углы \\(DKC\\) и \\(AKH\\) вертикальные, значит \\(\\angle DKC = 75°\\).' },
+      { h: '2°', text: '\\(\\angle D = 180° - 45° - 75° = 60°\\).' },
+      { h: '3°', text: 'По теореме синусов: \\(DK = \\dfrac{CK \\cdot \\sin 45°}{\\sin 60°} = \\dfrac{54 \\cdot 0{,}707}{0{,}866} \\approx 44\\) м.' }
+    ],
+    answer: '\\(\\approx 44\\) м',
+    verify: [function () {
+      // координатная проверка: K=(0,0), C на склоне 15° на расстоянии 54, D=(0,h)
+      var slope = 15 * Math.PI / 180;
+      var C = { x: 54 * Math.cos(slope), y: 54 * Math.sin(slope) };
+      var h = 54 * Math.sin(45 * Math.PI / 180) / Math.sin(60 * Math.PI / 180);
+      var D = { x: 0, y: h };
+      // угол DCK между CD и CK должен быть 45°
+      var CD = { x: D.x - C.x, y: D.y - C.y };
+      var KC = { x: -C.x, y: -C.y };
+      var cos = (CD.x * KC.x + CD.y * KC.y) / (Math.hypot(CD.x, CD.y) * Math.hypot(KC.x, KC.y));
+      var angle = Math.acos(cos) * 180 / Math.PI;
+      return Math.abs(angle - 45) < 0.01 ? 0 : 1;
+    }]
+  });
+
   /* ================= МЕРЗЛЯК 9 ================= */
   K.push({
     id: 'alg-mz1', kind: 'algebra', topicId: 'alg-quadratic', num: '№ 43',
