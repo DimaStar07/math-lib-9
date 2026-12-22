@@ -2077,5 +2077,74 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(2 * ang + gamma - 180);
     }]
   });
+
+  K.push({
+    id: 'geo-o68', kind: 'geometry', topicId: 'geo-olymp', num: '№ 88',
+    title: 'Ромб на двух окружностях (радиусы 5 и 12)',
+    body: 'На каждой из двух окружностей с радиусами 5 и 12 лежат по три вершины ромба. Найдите его сторону.',
+    tags: ['учебник', 'ромб', 'теорема синусов', 'система уравнений'],
+    given: 'Вершины \\(A, B, C\\) — на окружности \\(R_1 = 5\\); \\(A, B, D\\) — на окружности \\(R_2 = 12\\).',
+    find: '\\(x\\) — сторону ромба.',
+    idea: 'Теорема синусов для хорд: \\(\\sin\\alpha = \\tfrac{x}{2R_1} = \\tfrac{x}{10}\\), \\(\\sin\\beta = \\tfrac{x}{2R_2} = \\tfrac{x}{24}\\), где \\(\\alpha + \\beta = 90^\\circ\\) (диагонали ромба перпендикулярны). Отсюда \\(\\cos\\alpha = \\tfrac{x}{24}\\) и \\(\\sin^2\\alpha + \\cos^2\\alpha = 1\\).',
+    steps: [
+      { h: '1°', text: '\\(\\sin\\alpha = \\tfrac{x}{10}\\), \\(\\cos\\alpha = \\sin\\beta = \\tfrac{x}{24}\\).' },
+      { h: '2°', text: '\\(\\tfrac{x^2}{100} + \\tfrac{x^2}{576} = 1 \\Rightarrow x^2\\cdot\\tfrac{676}{57600} = 1 \\Rightarrow x^2 = \\tfrac{57600}{676} = \\tfrac{14400}{169}\\).' },
+      { h: '3°', text: '\\(x = \\tfrac{120}{13} \\approx 9{,}23\\). Проверка: \\(\\sin\\alpha = \\tfrac{12}{13}\\), \\(\\cos\\alpha = \\tfrac{5}{13}\\); \\(\\sin^2 + \\cos^2 = \\tfrac{144+25}{169} = 1\\) ✓.' }
+    ],
+    answer: '\\(x = \\tfrac{120}{13} \\approx 9{,}23\\)',
+    verify: [function () {
+      var x = 120 / 13;
+      return Math.abs(x * x / 100 + x * x / 576 - 1);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o69', kind: 'geometry', topicId: 'geo-olymp', num: '№ 89',
+    title: 'Площадь треугольника по трём высотам',
+    body: 'Длины высот треугольника равны 3, 4 и 5. Найдите площадь треугольника.',
+    tags: ['учебник', 'высоты', 'формула Герона'],
+    given: '\\(h_a = 3\\), \\(h_b = 4\\), \\(h_c = 5\\).',
+    find: '\\(S\\).',
+    idea: 'Стороны \\(a:b:c = \\tfrac{1}{3}:\\tfrac{1}{4}:\\tfrac{1}{5} = 20:15:12\\). Пусть \\(a=20k, b=15k, c=12k\\); выразить \\(S\\) через \\(k\\) формулой Герона и приравнять к \\(S = \\tfrac{1}{2}a h_a\\).',
+    steps: [
+      { h: '1°', text: '\\(S = \\tfrac{1}{2}\\cdot 20k\\cdot 3 = 30k\\). Формула Герона: \\(p = \\tfrac{47k}{2}\\), \\(S = \\sqrt{\\tfrac{47\\cdot 7\\cdot 17\\cdot 23}{16}}\\cdot k^2 \\approx 22{,}4k^2\\).' },
+      { h: '2°', text: '\\(30k = 22{,}4k^2 \\Rightarrow k = \\tfrac{30}{22{,}4} \\approx 1{,}339\\).' },
+      { h: '3°', text: '\\(S = 30k \\approx 40{,}2\\). Точное: \\(S = \\tfrac{900}{\\sqrt{\\tfrac{47\\cdot 7\\cdot 17\\cdot 23}{4}}} = \\tfrac{1800}{\\sqrt{128413}} \\approx 40{,}15\\) ✓.' }
+    ],
+    answer: '\\(S \\approx 40{,}2\\)',
+    verify: [function () {
+      var a = 20, b = 15, c = 12;
+      var p = (a + b + c) / 2;
+      var S0 = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+      var k = 30 / S0;
+      var S = 30 * k;
+      var ha = 2 * S / a, hb = 2 * S / b, hc = 2 * S / c;
+      return Math.abs(ha / hb - 3 / 4) + Math.abs(hb / hc - 4 / 5);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o70', kind: 'geometry', topicId: 'geo-olymp', num: '№ 90',
+    title: 'Площадь ромба через диагонали',
+    body: 'Две окружности радиусов 5 и 12 имеют общую хорду. Найдите площадь ромба из предыдущей задачи по диагоналям.',
+    tags: ['учебник', 'ромб', 'диагонали', 'площадь'],
+    given: 'Сторона ромба \\(x = \\tfrac{120}{13}\\); \\(\\sin\\alpha = \\tfrac{12}{13}\\), \\(\\cos\\alpha = \\tfrac{5}{13}\\).',
+    find: '\\(S\\) ромба.',
+    idea: 'Диагонали ромба: \\(d_1 = 2x\\cos(\\alpha/2)\\)... Проще: \\(S = x^2\\sin\\theta\\), где \\(\\theta\\) — угол ромба. Угол \\(BAC = \\alpha\\) — половина угла \\(A\\): \\(\\angle A = 2\\alpha\\), \\(\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha\\).',
+    steps: [
+      { h: '1°', text: '\\(\\angle A = 2\\alpha\\), \\(\\sin 2\\alpha = 2\\cdot\\tfrac{12}{13}\\cdot\\tfrac{5}{13} = \\tfrac{120}{169}\\).' },
+      { h: '2°', text: '\\(S = x^2\\sin\\angle A = \\tfrac{14400}{169}\\cdot\\tfrac{120}{169} = \\tfrac{1728000}{28561} \\approx 60{,}5\\).' },
+      { h: '3°', text: 'Через диагонали: \\(d_1 = 2x\\sin\\alpha = 2\\cdot\\tfrac{120}{13}\\cdot\\tfrac{12}{13} = \\tfrac{2880}{169}\\), \\(d_2 = 2x\\cos\\alpha = \\tfrac{1200}{169}\\); \\(S = \\tfrac{1}{2}d_1 d_2 = \\tfrac{1}{2}\\cdot\\tfrac{2880\\cdot 1200}{169^2} = \\tfrac{1728000}{28561}\\) ✓.' }
+    ],
+    answer: '\\(S = \\tfrac{1728000}{28561} \\approx 60{,}5\\)',
+    verify: [function () {
+      var x = 120 / 13;
+      var sinA = 2 * (12 / 13) * (5 / 13);
+      var S1 = x * x * sinA;
+      var d1 = 2 * x * (12 / 13), d2 = 2 * x * (5 / 13);
+      var S2 = 0.5 * d1 * d2;
+      return Math.abs(S1 - S2);
+    }]
+  });
 })();
 
