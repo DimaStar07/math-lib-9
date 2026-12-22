@@ -1884,5 +1884,71 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(c2 - 19);
     }]
   });
+
+  K.push({
+    id: 'geo-o59', kind: 'geometry', topicId: 'geo-olymp', num: '№ 79',
+    title: 'Тип треугольника по отношениям высот',
+    body: 'Длины высот треугольника равны 3, 4 и 5. Какой это треугольник: остроугольный, прямоугольный или тупоугольный?',
+    tags: ['учебник', 'высоты', 'формула Герона', 'теорема косинусов'],
+    given: '\\(h_a : h_b : h_c = 3 : 4 : 5\\).',
+    find: 'Тип треугольника.',
+    idea: '\\(a = \\tfrac{2S}{h_a}\\): стороны относятся как \\(\\tfrac{1}{3} : \\tfrac{1}{4} : \\tfrac{1}{5} = 20 : 15 : 12\\). Проверим знак косинуса наибольшего угла.',
+    steps: [
+      { h: '1°', text: '\\(S = \\tfrac{1}{2}a h_a \\Rightarrow a = \\tfrac{2S}{h_a}\\). Стороны \\(a:b:c = \\tfrac{1}{3}:\\tfrac{1}{4}:\\tfrac{1}{5} = 20:15:12\\).' },
+      { h: '2°', text: 'Наибольшая сторона \\(a = 20\\). \\(\\cos A = \\tfrac{b^2+c^2-a^2}{2bc} = \\tfrac{225+144-400}{2\\cdot 15\\cdot 12} = \\tfrac{-31}{360} < 0\\).' },
+      { h: '3°', text: 'Косинус отрицателен \\(\\Rightarrow\\) угол \\(A\\) тупой \\(\\Rightarrow\\) треугольник тупоугольный ✓.' }
+    ],
+    answer: 'Тупоугольный',
+    verify: [function () {
+      var a = 20, b = 15, c = 12;
+      var cosA = (b * b + c * c - a * a) / (2 * b * c);
+      return cosA < 0 ? 0 : 1;
+    }]
+  });
+
+  K.push({
+    id: 'geo-o60', kind: 'geometry', topicId: 'geo-olymp', num: '№ 80',
+    title: 'Формула Герона: площадь по трём сторонам',
+    body: 'Стороны треугольника равны 13, 14 и 15. Найдите площадь по формуле Герона.',
+    tags: ['учебник', 'формула Герона', 'площадь'],
+    given: '\\(a = 13\\), \\(b = 14\\), \\(c = 15\\).',
+    find: '\\(S\\).',
+    idea: '\\(S = \\sqrt{p(p-a)(p-b)(p-c)}\\), где \\(p = \\tfrac{a+b+c}{2}\\).',
+    steps: [
+      { h: '1°', text: '\\(p = \\tfrac{13+14+15}{2} = 21\\).' },
+      { h: '2°', text: '\\(S = \\sqrt{21\\cdot 8\\cdot 7\\cdot 6} = \\sqrt{7056} = 84\\).' }
+    ],
+    answer: '\\(S = 84\\)',
+    verify: [function () {
+      var a = 13, b = 14, c = 15;
+      var p = (a + b + c) / 2;
+      var S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+      return Math.abs(S - 84);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o61', kind: 'geometry', topicId: 'geo-olymp', num: '№ 81',
+    title: 'Связь формулы Герона и теоремы косинусов',
+    body: 'Покажите, что формула Герона выводится из формулы \\(S = \\tfrac{1}{2}ab\\sin\\gamma\\) и теоремы косинусов.',
+    tags: ['учебник', 'формула Герона', 'теорема косинусов', 'вывод'],
+    given: '\\(S = \\tfrac{1}{2}ab\\sin\\gamma\\), \\(c^2 = a^2+b^2-2ab\\cos\\gamma\\).',
+    find: '\\(S = \\sqrt{p(p-a)(p-b)(p-c)}\\).',
+    idea: '\\(\\sin^2\\gamma = 1-\\cos^2\\gamma = (1-\\cos\\gamma)(1+\\cos\\gamma)\\); выразить \\(\\cos\\gamma\\) из теоремы косинусов и разложить на множители.',
+    steps: [
+      { h: '1°', text: '\\(4S^2 = a^2b^2\\sin^2\\gamma = a^2b^2(1-\\cos^2\\gamma) = a^2b^2(1-\\cos\\gamma)(1+\\cos\\gamma)\\).' },
+      { h: '2°', text: '\\(\\cos\\gamma = \\tfrac{a^2+b^2-c^2}{2ab}\\). Тогда \\(1-\\cos\\gamma = \\tfrac{(c-a+b)(c+a-b)}{2ab}\\) и \\(1+\\cos\\gamma = \\tfrac{(a+b-c)(a+b+c)}{2ab}\\) — разности квадратов.' },
+      { h: '3°', text: 'Перемножив и подставив \\(p = \\tfrac{a+b+c}{2}\\), получим \\(4S^2 = 16p(p-a)(p-b)(p-c)\\), т.е. \\(S = \\sqrt{p(p-a)(p-b)(p-c)}\\). \\(\\blacksquare\\)' }
+    ],
+    answer: 'Формула Герона выводится из \\(S = \\tfrac{1}{2}ab\\sin\\gamma\\) и теоремы косинусов',
+    verify: [function () {
+      // тождество: 16p(p-a)(p-b)(p-c) = 4a²b² − (a²+b²−c²)²
+      var a = 13, b = 14, c = 15;
+      var p = (a + b + c) / 2;
+      var lhs = 16 * p * (p - a) * (p - b) * (p - c);
+      var rhs = 4 * a * a * b * b - Math.pow(a * a + b * b - c * c, 2);
+      return Math.abs(lhs - rhs);
+    }]
+  });
 })();
 
