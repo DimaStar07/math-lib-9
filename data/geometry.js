@@ -1823,5 +1823,66 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(3 * 4 * Math.sin(30 * Math.PI / 180) - 6);
     }]
   });
+
+  K.push({
+    id: 'geo-o56', kind: 'geometry', topicId: 'geo-olymp', num: '№ 76',
+    title: 'Отрезок MK через теорему косинусов',
+    body: 'На сторонах \\(AB\\) и \\(AC\\) треугольника \\(ABC\\) взяли точки \\(M\\) и \\(K\\) так, что \\(AM = 10\\), \\(BM = 20\\), \\(AK = 9\\), \\(CK = 16\\). Найдите длину отрезка \\(MK\\), если \\(BC = 15\\).',
+    tags: ['учебник', 'теорема косинусов', 'вычисление отрезков'],
+    given: '\\(AB = 30\\), \\(AC = 25\\), \\(BC = 15\\); \\(AM = 10\\), \\(AK = 9\\).',
+    find: '\\(MK\\).',
+    idea: 'Сначала \\(\\cos\\angle A\\) из \\(\\triangle ABC\\) (теорема косинусов), потом \\(MK\\) из \\(\\triangle MAK\\) с тем же углом \\(A\\).',
+    steps: [
+      { h: '1°', text: '\\(\\triangle ABC\\): \\(15^2 = 30^2 + 25^2 - 2\\cdot 30\\cdot 25\\cos\\alpha \\Rightarrow 225 = 1525 - 1500\\cos\\alpha \\Rightarrow \\cos\\alpha = \\tfrac{13}{15}\\).' },
+      { h: '2°', text: '\\(\\triangle MAK\\): \\(MK^2 = AM^2 + AK^2 - 2\\cdot AM\\cdot AK\\cos\\alpha = 100 + 81 - 180\\cdot\\tfrac{13}{15} = 181 - 156 = 25\\).' },
+      { h: '3°', text: '\\(MK = 5\\) ✓.' }
+    ],
+    answer: '\\(MK = 5\\)',
+    verify: [function () {
+      var cosA = (900 + 625 - 225) / 1500;
+      var MK2 = 100 + 81 - 180 * cosA;
+      return Math.abs(Math.sqrt(MK2) - 5);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o57', kind: 'geometry', topicId: 'geo-olymp', num: '№ 77',
+    title: 'Медиана через теорему косинусов',
+    body: 'Стороны треугольника равны 5 и 7, угол между ними \\(60^\\circ\\). Найдите медиану, проведённую к третьей стороне.',
+    tags: ['учебник', 'теорема косинусов', 'медиана'],
+    given: '\\(a = 5\\), \\(b = 7\\), \\(\\gamma = 60^\\circ\\); \\(m_c\\) — медиана к стороне \\(c\\).',
+    find: '\\(m_c\\).',
+    idea: 'Сначала \\(c\\) по теореме косинусов, потом медиана через формулу \\(m_c^2 = \\tfrac{2a^2+2b^2-c^2}{4}\\) (или через теорему косинусов для \\(\\triangle AMC\\), где \\(\\angle AMC = 180^\\circ - \\gamma/2\\)... Проще через готовую формулу медианы).',
+    steps: [
+      { h: '1°', text: '\\(c^2 = 25 + 49 - 2\\cdot 5\\cdot 7\\cdot\\tfrac{1}{2} = 74 - 35 = 39\\).' },
+      { h: '2°', text: '\\(m_c^2 = \\tfrac{2\\cdot 25 + 2\\cdot 49 - 39}{4} = \\tfrac{50 + 98 - 39}{4} = \\tfrac{109}{4}\\).' },
+      { h: '3°', text: '\\(m_c = \\tfrac{\\sqrt{109}}{2} \\approx 5{,}22\\) ✓.' }
+    ],
+    answer: '\\(m_c = \\tfrac{\\sqrt{109}}{2} \\approx 5{,}22\\)',
+    verify: [function () {
+      var c2 = 25 + 49 - 35;
+      var m2 = (50 + 98 - c2) / 4;
+      return Math.abs(m2 - 109 / 4);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o58', kind: 'geometry', topicId: 'geo-olymp', num: '№ 78',
+    title: 'Теорема косинусов: сторона по двум и углу',
+    body: 'Две стороны треугольника равны 3 и 5, угол между ними \\(60^\\circ\\). Найдите третью сторону.',
+    tags: ['учебник', 'теорема косинусов'],
+    given: '\\(a = 3\\), \\(b = 5\\), \\(\\gamma = 60^\\circ\\).',
+    find: '\\(c\\).',
+    idea: '\\(c^2 = a^2 + b^2 - 2ab\\cos\\gamma\\).',
+    steps: [
+      { h: '1°', text: '\\(c^2 = 9 + 25 - 2\\cdot 3\\cdot 5\\cdot\\tfrac{1}{2} = 34 - 15 = 19\\).' },
+      { h: '2°', text: '\\(c = \\sqrt{19} \\approx 4{,}36\\).' }
+    ],
+    answer: '\\(c = \\sqrt{19} \\approx 4{,}36\\)',
+    verify: [function () {
+      var c2 = 9 + 25 - 2 * 3 * 5 * Math.cos(60 * Math.PI / 180);
+      return Math.abs(c2 - 19);
+    }]
+  });
 })();
 
