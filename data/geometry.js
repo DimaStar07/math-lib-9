@@ -1702,5 +1702,64 @@ window.GEO = { topics: [], tasks: [] };
       return Math.abs(Math.sin(60 * d) - 2 * Math.sin(30 * d) * Math.cos(30 * d));
     }]
   });
+
+  K.push({
+    id: 'geo-o50', kind: 'geometry', topicId: 'geo-olymp', num: '№ 70',
+    title: 'Симметричные точки на тригонометрическом круге',
+    body: 'Углы \\(\\alpha\\) и \\(180^\\circ - \\alpha\\) на тригонометрическом круге расположены симметрично относительно оси \\(Oy\\). Выведите формулы \\(\\sin(180^\\circ - \\alpha)\\) и \\(\\cos(180^\\circ - \\alpha)\\) и проверьте при \\(\\alpha = 30^\\circ\\).',
+    tags: ['учебник', 'тригонометрический круг', 'тупые углы'],
+    given: 'Точка \\(P(\\cos\\alpha; \\sin\\alpha)\\) на единичной окружности.',
+    find: '\\(\\sin(180^\\circ - \\alpha)\\), \\(\\cos(180^\\circ - \\alpha)\\).',
+    idea: 'Симметрия относительно \\(Oy\\): точка \\((-x; y)\\) — образ точки \\((x; y)\\). Угол \\(180^\\circ - \\alpha\\) — второй четверти, его консинус отрицателен, синус положителен.',
+    steps: [
+      { h: '1°', text: 'Точка для \\(180^\\circ - \\alpha\\): \\((-\\cos\\alpha; \\sin\\alpha)\\) — симметрична точке \\((\\cos\\alpha; \\sin\\alpha)\\) относительно \\(Oy\\).' },
+      { h: '2°', text: 'Отсюда \\(\\sin(180^\\circ - \\alpha) = \\sin\\alpha\\), \\(\\cos(180^\\circ - \\alpha) = -\\cos\\alpha\\). Также \\(\\tan(180^\\circ - \\alpha) = -\\tan\\alpha\\).' },
+      { h: '3°', text: 'Проверка (\\(\\alpha = 30^\\circ\\)): \\(\\sin 150^\\circ = \\sin 30^\\circ = 0{,}5\\); \\(\\cos 150^\\circ = -\\cos 30^\\circ = -\\tfrac{\\sqrt{3}}{2}\\) ✓.' }
+    ],
+    answer: '\\(\\sin(180^\\circ - \\alpha) = \\sin\\alpha\\), \\(\\cos(180^\\circ - \\alpha) = -\\cos\\alpha\\)',
+    verify: [function () {
+      var d = Math.PI / 180;
+      return Math.abs(Math.sin(150 * d) - Math.sin(30 * d)) + Math.abs(Math.cos(150 * d) + Math.cos(30 * d));
+    }]
+  });
+
+  K.push({
+    id: 'geo-o51', kind: 'geometry', topicId: 'geo-olymp', num: '№ 71',
+    title: 'Ось тангенсов: геометрическое определение тангенса',
+    body: 'На тригонометрическом круге проведена касательная в точке \\(A(1;0)\\) — ось тангенсов. Объясните, почему ордината точки пересечения луча \\(OP\\) (где \\(P\\) — точка круга с углом \\(\\alpha\\)) с осью тангенсов равна \\(\\tan\\alpha\\). Проверьте при \\(\\alpha = 45^\\circ\\).',
+    tags: ['учебник', 'тригонометрический круг', 'тангенс'],
+    given: 'Касательная в \\(A(1;0)\\): прямая \\(x = 1\\). Луч \\(OP\\) под углом \\(\\alpha\\) к \\(Ox\\).',
+    find: 'Ордината точки пересечения \\(= \\tan\\alpha\\).',
+    idea: 'Треугольник \\(OAT\\) (\\(T\\) — точка пересечения): \\(OA = 1\\), угол при \\(O\\) равен \\(\\alpha\\), прямой угол при \\(A\\). Тогда \\(AT = OA\\cdot\\tan\\alpha = \\tan\\alpha\\).',
+    steps: [
+      { h: '1°', text: 'Прямая \\(OP\\): \\(y = x\\tan\\alpha\\). Прямая \\(x = 1\\) (касательная в \\(A\\)).' },
+      { h: '2°', text: 'Пересечение: \\(x = 1\\Rightarrow y = \\tan\\alpha\\). Значит \\(T(1; \\tan\\alpha)\\), ордината \\(AT = \\tan\\alpha\\). \\(\\blacksquare\\)' },
+      { h: '3°', text: 'Проверка (\\(\\alpha = 45^\\circ\\)): \\(\\tan 45^\\circ = 1\\); точка \\(T(1;1)\\), ордината 1 ✓.' }
+    ],
+    answer: '\\(\\tan\\alpha\\) — ордината точки пересечения луча \\(OP\\) с осью тангенсов',
+    verify: [function () {
+      return Math.abs(Math.tan(45 * Math.PI / 180) - 1);
+    }]
+  });
+
+  K.push({
+    id: 'geo-o52', kind: 'geometry', topicId: 'geo-olymp', num: '№ 72',
+    title: 'Формулы для тупых углов через острые',
+    body: 'Выразите \\(\\sin 120^\\circ\\), \\(\\cos 120^\\circ\\), \\(\\tan 120^\\circ\\) через значения для острого угла \\(60^\\circ\\), используя формулы приведения.',
+    tags: ['учебник', 'тригонометрия', 'тупые углы', 'формулы приведения'],
+    given: '\\(120^\\circ = 180^\\circ - 60^\\circ\\).',
+    find: '\\(\\sin 120^\\circ\\), \\(\\cos 120^\\circ\\), \\(\\tan 120^\\circ\\).',
+    idea: 'Формулы приведения: \\(\\sin(180^\\circ - \\alpha) = \\sin\\alpha\\), \\(\\cos(180^\\circ - \\alpha) = -\\cos\\alpha\\), \\(\\tan(180^\\circ - \\alpha) = -\\tan\\alpha\\).',
+    steps: [
+      { h: '1°', text: '\\(\\sin 120^\\circ = \\sin(180^\\circ - 60^\\circ) = \\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2}\\).' },
+      { h: '2°', text: '\\(\\cos 120^\\circ = -\\cos 60^\\circ = -\\tfrac{1}{2}\\).' },
+      { h: '3°', text: '\\(\\tan 120^\\circ = -\\tan 60^\\circ = -\\sqrt{3}\\). Проверка: во второй четверти синус положителен, косинус и тангенс отрицательны ✓.' }
+    ],
+    answer: '\\(\\sin 120^\\circ = \\tfrac{\\sqrt{3}}{2}\\), \\(\\cos 120^\\circ = -\\tfrac{1}{2}\\), \\(\\tan 120^\\circ = -\\sqrt{3}\\)',
+    verify: [function () {
+      var d = Math.PI / 180;
+      return Math.abs(Math.sin(120 * d) - Math.sqrt(3) / 2) + Math.abs(Math.cos(120 * d) + 0.5) + Math.abs(Math.tan(120 * d) + Math.sqrt(3));
+    }]
+  });
 })();
 
