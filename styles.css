@@ -1,21 +1,87 @@
+/* ============================================================
+   Мат-библиотека 9 класс — стили сайта
+   Структура:
+   1. Палитры (светлая + тёмная)
+   2. База и типографика
+   3. Шапка и навигация
+   4. Главная: hero, поиск, плитки
+   5. Списки: темы, задачи, теория, формулы, модели
+   6. Решатель
+   7. Новые фичи: переключатель темы, закладки, прогресс,
+      страницы-описания, статистика, кнопка «наверх»
+   8. Адаптив
+   9. Печать и reduced-motion
+   ============================================================ */
+
+/* ---------- 1. Палитры ---------- */
 :root{
-  --bg:#0a0e1a;
-  --bg2:#141b2d;
-  --card:#141b2d;
-  --line:#334155;
-  --ink:#e2e8f0;
-  --ink2:#94a3b8;
-  --dim:#64748b;
-  --acc:#3b82f6;
-  --acc-soft:#1e3a5f;
-  --warm:#f59e0b;
-  --warm-soft:#78350f;
-  --ok:#4ade80;
-  --ok-soft:#14532d;
-  --shadow:0 6px 24px rgba(31,41,51,.07);
+  color-scheme:light;
+  /* светлая (базовая) */
+  --bg:#fbfaf7;
+  --bg2:#f3f0ea;
+  --card:#ffffff;
+  --card2:#f7f5f0;
+  --line:#e4dfd4;
+  --ink:#1f2933;
+  --ink2:#4a5563;
+  --dim:#7b8794;
+  --acc:#1f6feb;
+  --acc2:#1a5fd0;
+  --acc-soft:#e8f0fe;
+  --acc-line:#cfdffb;
+  --acc-ring:rgba(31,111,235,.12);
+  --warm:#c2410c;
+  --warm-soft:#fdeee6;
+  --warm-line:#f6d3c2;
+  --ok:#1a7f5a;
+  --ok-soft:#e6f5ee;
+  --ok-line:#bfe3d1;
+  --bad:#b91c1c;
+  --bad-soft:#fdecec;
+  --bad-line:#f5c2c2;
+  --mark:#ffe9a8;
+  --hdr-bg:rgba(251,250,247,.88);
+  --btn-bg:var(--card);
+  --shadow:0 1px 2px rgba(31,41,51,.05),0 8px 24px rgba(31,41,51,.08);
+  --shadow-h:0 2px 4px rgba(31,41,51,.06),0 14px 32px rgba(31,41,51,.12);
+  /* цвет текста на акцентной кнопке */
+  --btn-fg:#fff;
   --r:14px;
 }
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1420;
+  --bg2:#1a2231;
+  --card:#161d2b;
+  --card2:#1c2536;
+  --line:#26303f;
+  --ink:#e6ebf2;
+  --ink2:#aab6c5;
+  --dim:#77839a;
+  --acc:#4f8fff;
+  --acc2:#74a7ff;
+  --acc-soft:rgba(79,143,255,.14);
+  --acc-line:rgba(79,143,255,.45);
+  --acc-ring:rgba(79,143,255,.22);
+  --warm:#e07a5f;
+  --warm-soft:rgba(224,122,95,.13);
+  --warm-line:rgba(224,122,95,.45);
+  --ok:#3ecf8e;
+  --ok-soft:rgba(62,207,142,.12);
+  --ok-line:rgba(62,207,142,.4);
+  --bad:#f0716f;
+  --bad-soft:rgba(240,113,111,.12);
+  --bad-line:rgba(240,113,111,.4);
+  --mark:#7a5f16;
+  --hdr-bg:rgba(15,20,32,.84);
+  --btn-bg:var(--card2);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  --shadow-h:0 2px 4px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.45);
+}
+
+/* ---------- 2. База и типографика ---------- */
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);
@@ -23,31 +89,53 @@ body{
   font:16px/1.62 "Segoe UI","PT Sans",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
+  transition:background-color .25s ease,color .25s ease;
 }
+h1,h2,h3,h4{text-wrap:balance}
+p,li{text-wrap:pretty}
+
 a{color:var(--acc);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit;cursor:pointer}
-input,textarea,select{font:inherit}
+input,textarea,select{font:inherit;color:var(--ink);background-color:var(--card)}
+::placeholder{color:var(--dim);opacity:1}
 
+/* видимый фокус с клавиатуры */
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a:focus-visible,button:focus-visible,.chip:focus-visible{border-radius:8px}
+
+/* ---------- 3. Шапка и навигация ---------- */
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px 80px}
 header.top{
   position:sticky;top:0;z-index:50;
   backdrop-filter:blur(14px);
-  background:rgba(10,14,26,.88);
+  -webkit-backdrop-filter:blur(14px);
+  background:var(--hdr-bg);
   border-bottom:1px solid var(--line);
 }
 .top-in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.1px;white-space:nowrap;color:var(--ink)}
-.brand .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--acc),#57a1ff)}
+.brand:hover{text-decoration:none}
+.brand .dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
 .brand .grade{font-weight:500;font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
-nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+
+/* навигация: на широких — ряд, на узких — прокручиваемая лента (см. медиавынос) */
+nav.main{
+  display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;
+  min-width:0;
+  scrollbar-width:none;             /* скрыть скроллбар */
+  -webkit-overflow-scrolling:touch;
+}
+nav.main::-webkit-scrollbar{display:none}
 nav.main a{
   color:var(--ink2);padding:7px 13px;border-radius:9px;font-size:14.5px;
-  border:1px solid transparent;transition:.15s;
+  border:1px solid transparent;transition:background-color .15s,color .15s,border-color .15s;
+  white-space:nowrap;flex-shrink:0;
 }
 nav.main a:hover{background:var(--bg2);color:var(--ink);text-decoration:none}
-nav.main a.on{background:var(--acc-soft);color:var(--acc);border-color:#cfdffb;font-weight:600}
+nav.main a.on{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line);font-weight:600}
 
+/* ---------- 4. Главная: hero, поиск, плитки ---------- */
 .hero{padding:46px 0 20px;text-align:center}
 .hero h1{font-size:clamp(26px,4.2vw,40px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.4px}
 .hero h1 .grad{color:var(--acc)}
@@ -60,125 +148,393 @@ nav.main a.on{background:var(--acc-soft);color:var(--acc);border-color:#cfdffb;f
   border:1px solid var(--line);border-radius:var(--r);
   padding:16px 120px 16px 18px;
   outline:none;font-size:17px;
-  box-shadow:var(--shadow);transition:.18s;
+  box-shadow:var(--shadow);transition:border-color .18s,box-shadow .18s;
 }
-.searchbox input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(31,111,235,.10),var(--shadow)}
-.searchbox .go{position:absolute;right:8px;top:8px;bottom:8px;border:none;border-radius:10px;background:var(--acc);color:#fff;padding:0 18px;font-weight:600}
+.searchbox input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-ring),var(--shadow)}
+.searchbox .go{
+  position:absolute;right:8px;top:8px;bottom:8px;border:none;border-radius:10px;
+  background:var(--acc);color:var(--btn-fg,#fff);padding:0 18px;font-weight:600;
+  transition:background-color .15s,transform .15s;
+}
+.searchbox .go:hover{background:var(--acc2)}
 .hints{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.hints button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;transition:.15s}
+.hints button{
+  border:1px solid var(--line);background:var(--btn-bg);color:var(--ink2);
+  border-radius:999px;padding:5px 12px;font-size:13.5px;cursor:pointer;transition:.15s;
+}
 .hints button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0 10px}
-.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);color:var(--ink);transition:.15s}
-.tile:hover{text-decoration:none;border-color:#cfdffb;transform:translateY(-1px)}
+.tile{
+  display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:18px;box-shadow:var(--shadow);color:var(--ink);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.tile:hover{text-decoration:none;border-color:var(--acc-line);transform:translateY(-2px);box-shadow:var(--shadow-h)}
 .tile .t-ic{font-size:24px}
 .tile h3{margin:6px 0 4px;font-size:17px}
 .tile p{margin:0;color:var(--ink2);font-size:14px}
 .tile .cnt{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 
-h2.sect{font-size:22px;margin:34px 0 14px;letter-spacing:-.2px}
+/* заголовки разделов */
+h2.sect{font-size:clamp(20px,2.4vw,23px);margin:34px 0 14px;letter-spacing:-.2px}
 h3.sub{font-size:17px;margin:26px 0 10px}
 .muted{color:var(--dim)}
 .small{font-size:13.5px}
 
+/* ---------- 5. Списки: темы, задачи, теория, формулы, модели ---------- */
 .topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.topic-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.topic-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+a.topic-card:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:var(--acc-line)}
 .topic-card h3{margin:0;font-size:17px}
 .topic-card p{margin:0;color:var(--ink2);font-size:14px}
-.topic-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.badge{font-size:12px;border-radius:999px;padding:1px 9px;background:var(--bg2);color:var(--ink2);border:1px solid var(--line)}
-.badge.alg{background:var(--acc-soft);color:var(--acc);border-color:#cfdffb}
-.badge.geo{background:var(--warm-soft);color:var(--warm);border-color:#f6d3c2}
+.topic-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+
+/* бейджи и чипы */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;vertical-align:middle;
+  font-size:12.5px;line-height:1.5;border-radius:999px;padding:2px 10px;
+  background:var(--bg2);color:var(--ink2);border:1px solid var(--line);white-space:nowrap;
+}
+.badge.alg{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line)}
+.badge.geo{background:var(--warm-soft);color:var(--warm);border-color:var(--warm-line)}
 
 .crumbs{margin:20px 0 6px;font-size:14px;color:var(--dim)}
 .crumbs a{color:var(--ink2)}
 
+/* теория */
 .theory{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)}
-.theory h2{margin:0 0 8px;font-size:24px;letter-spacing:-.2px}
+.theory h2{margin:0 0 8px;font-size:clamp(20px,2.6vw,24px);letter-spacing:-.2px}
 .theory .lead{color:var(--ink2);margin:0 0 14px}
 .theory h3{margin:22px 0 8px;font-size:17.5px}
 .theory ul,.theory ol{margin:6px 0;padding-left:22px}
 .theory li{margin:3px 0}
-.theory .formula{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.theory .formula{
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:8px 14px;margin:10px 0;overflow-x:auto;max-width:100%;
+}
 .theory .note{border-left:3px solid var(--acc);background:var(--acc-soft);padding:8px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
 .theory .note.warn{border-left-color:var(--warm);background:var(--warm-soft)}
 
-.task{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin:16px 0}
+/* карточка задачи: левая цветная полоса — синий (алгебра) / терракота (геометрия).
+   Если класс .geo не выставили — определяем по бейджу .badge.geo внутри */
+.task{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);
+  border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin:16px 0;
+  transition:box-shadow .18s ease;
+}
+.task.geo,.task:has(> .t-head .badge.geo){border-left-color:var(--warm)}
 .task .t-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .task .t-num{font-weight:700;color:var(--acc);white-space:nowrap}
 .task .t-title{font-weight:600}
-.task .t-tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.task .t-body{margin-top:8px;font-size:16.5px;line-height:1.65}
-.task .t-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.task .t-tools button{border:1px solid var(--line);background:var(--bg);color:var(--ink2);border-radius:9px;padding:6px 12px;font-size:14px;transition:.15s}
-.task .t-tools button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
-.task .t-tools button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.task .t-tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.task .t-body{margin-top:8px;font-size:16.5px;line-height:1.65;overflow-wrap:break-word}
+.task .t-body p{margin:6px 0}
+.task .t-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.task .t-tools button,.task .t-tools a.small{
+  border:1px solid var(--line);background:var(--btn-bg);color:var(--ink2);
+  border-radius:9px;padding:6px 12px;font-size:14px;transition:.15s;
+}
+.task .t-tools button:hover,.task .t-tools a.small:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft);text-decoration:none}
+.task .t-tools button.on{background:var(--acc);color:var(--btn-fg,#fff);border-color:var(--acc)}
+
+/* решение: нумерация шагов через counter (без JS) */
 .solution{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;animation:fade .2s ease}
 @keyframes fade{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
-.solution .step{margin:8px 0;padding-left:14px;border-left:2px solid var(--line)}
+.solution{counter-reset:mlstep}
+.solution .step{
+  counter-increment:mlstep;
+  position:relative;margin:8px 0;padding:2px 0 2px 40px;border-left:2px solid var(--line);
+}
+.solution .step::before{
+  content:counter(mlstep);
+  position:absolute;left:-12px;top:2px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc-line);
+  font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
 .solution .step b{color:var(--ink)}
-.solution .answer{margin-top:10px;padding:10px 14px;background:var(--ok-soft);border:1px solid #bfe3d1;border-radius:10px}
+.solution .answer{margin-top:10px;padding:10px 14px;background:var(--ok-soft);border:1px solid var(--ok-line);border-radius:10px}
 .solution .answer b{color:var(--ok)}
+
+/* чертежи и модели */
 .figure{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
 .figure canvas{display:block;width:100%;height:auto;touch-action:none}
-
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
-.filters input[type=search]{flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--card);outline:none}
-.filters input[type=search]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,111,235,.10)}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--ink2);cursor:pointer}
-.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-
-.formula-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);margin:12px 0}
-.formula-card h3{margin:0 0 6px;font-size:16.5px}
-.formula-card .tex{font-size:17px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:8px 0;overflow-x:auto}
-.formula-card .why{color:var(--ink2);font-size:14.5px}
-.calc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:flex-end}
-.calc label{display:flex;flex-direction:column;font-size:12.5px;color:var(--dim);gap:2px}
-.calc input{width:96px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#141b2d}
-.calc .res{font-weight:700;color:var(--acc);padding:4px 0;min-width:90px}
-
-.model-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.model-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .18s ease}
+.model-card:hover{box-shadow:var(--shadow-h)}
 .model-card .m-head{padding:12px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .model-card .m-head h3{margin:0;font-size:16px}
 .model-card .m-head .badge{margin-left:auto}
+/* проверка модели: app.js вешает .m-checks внутрь .figure — фон и границы под фон карточки */
+.figure > .m-checks{background:var(--card);border-top:1px solid var(--line)}
 
+/* фильтры */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.filters input[type=search]{
+  flex:1;min-width:220px;border:1px solid var(--line);border-radius:10px;
+  padding:9px 13px;background:var(--card);color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.filters input[type=search]:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-ring)}
+.chip{
+  border:1px solid var(--line);background:var(--btn-bg);border-radius:999px;
+  padding:5px 12px;font-size:13.5px;color:var(--ink2);cursor:pointer;transition:.15s;
+}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--acc);color:var(--btn-fg,#fff);border-color:var(--acc)}
+
+/* формулы и калькуляторы */
+.formula-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);margin:12px 0;transition:box-shadow .18s ease}
+.formula-card:hover{box-shadow:var(--shadow-h)}
+.formula-card h3{margin:0 0 6px;font-size:16.5px}
+.formula-card .tex{font-size:17px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:8px 0;overflow-x:auto;max-width:100%}
+.formula-card .why{color:var(--ink2);font-size:14.5px}
+.calc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:flex-end}
+.calc label{display:flex;flex-direction:column;font-size:12.5px;color:var(--dim);gap:2px}
+.calc input{
+  width:96px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:var(--card);color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.calc input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-ring)}
+.calc .res{font-weight:700;color:var(--acc);padding:4px 0;min-width:90px}
+
+/* результаты поиска */
 .search-res{display:flex;flex-direction:column;gap:10px;margin-top:18px;text-align:left}
-.sres{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink);box-shadow:var(--shadow)}
-.sres:hover{text-decoration:none;border-color:#cfdffb}
+.sres{
+  display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px;color:var(--ink);box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.sres:hover{text-decoration:none;border-color:var(--acc-line);transform:translateY(-2px);box-shadow:var(--shadow-h)}
 .sres .s-t{font-weight:600;margin-bottom:2px}
 .sres .s-b{color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sres .s-m{font-size:12.5px;color:var(--dim);margin-top:4px}
-.sres mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+.sres mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 
+/* ---------- 6. Решатель ---------- */
 .solve-hero{padding:34px 0 10px;text-align:center}
 .solve-hero h1{font-size:clamp(24px,3.6vw,34px);margin:0 0 8px;letter-spacing:-.3px}
 .solve-hero p.sub{color:var(--ink2);margin:0 auto 18px;max-width:640px;font-size:15.5px}
 .solve-box{max-width:760px;margin:0 auto;text-align:left}
 .solve-box textarea{
   width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);border-radius:12px;
-  padding:12px 14px;background:var(--card);box-shadow:var(--shadow);outline:none;font-size:16px;line-height:1.5;
+  padding:12px 14px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);outline:none;font-size:16px;line-height:1.5;
+  transition:border-color .18s,box-shadow .18s;
 }
-.solve-box textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(31,111,235,.10),var(--shadow)}
+.solve-box textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-ring),var(--shadow)}
 .solve-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.solve-actions .go{border:none;border-radius:10px;background:var(--acc);color:#fff;padding:9px 22px;font-weight:600}
-.solve-actions .go:hover{background:#1a5fd0}
+.solve-actions .go{border:none;border-radius:10px;background:var(--acc);color:var(--btn-fg,#fff);padding:9px 22px;font-weight:600;transition:background-color .15s}
+.solve-actions .go:hover{background:var(--acc2)}
 .solve-ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
-.solve-ex button{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:13.5px}
+.solve-ex button{border:1px solid var(--line);background:var(--btn-bg);color:var(--ink2);border-radius:999px;padding:5px 12px;font-size:13.5px;transition:.15s}
 .solve-ex button:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
 .solve-res{margin-top:20px}
 .solve-res .task{margin:12px 0}
+.solve-res .task .solution{border-top:none;padding-top:0}
 .solve-res .kind-badge{margin-left:8px}
-.solve-err{background:var(--warm-soft);border:1px solid #f6d3c2;color:var(--warm);border-radius:12px;padding:12px 16px;margin-top:14px}
+.solve-err{background:var(--bad-soft);border:1px solid var(--bad-line);color:var(--bad);border-radius:12px;padding:12px 16px;margin-top:14px}
 .solve-cap{color:var(--dim);font-size:13px;margin-top:10px;text-align:center}
 .solve-cap code{background:var(--bg2);border-radius:5px;padding:1px 6px}
 
-.foot{display:flex;flex-direction:column;gap:4px;padding:28px 0 10px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
-kbd{border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;background:#141b2d}
+/* ---------- 7. Новые фичи ---------- */
 
-@media(max-width:700px){
-  .hero{padding-top:26px}
-  .top-in{padding:10px 14px}
-  nav.main a{padding:6px 9px;font-size:13.5px}
+/* переключатель темы в шапке */
+.theme-toggle{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  border:1px solid var(--line);background:var(--btn-bg);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:16px;line-height:1;padding:0;
+  transition:border-color .15s,background-color .15s,transform .15s;
+}
+.theme-toggle:hover{border-color:var(--acc);background:var(--acc-soft);transform:translateY(-1px)}
+
+/* контейнер кнопок статуса/закладки внутри .t-tools */
+.bm-slot{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+/* кнопки статуса задачи: не решал / в работе / решено */
+.st-btn{
+  border:1px solid var(--line);background:var(--btn-bg);color:var(--dim);
+  border-radius:8px;padding:3px 10px;font-size:13px;line-height:1.4;
+  transition:.15s;flex-shrink:0;white-space:nowrap;
+}
+.st-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.st-btn.on{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line);font-weight:600}
+.st-btn[data-st="done"].on{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+.st-btn[data-st="todo"].on{background:var(--warm-soft);color:var(--warm);border-color:var(--warm-line)}
+
+/* полоса общего прогресса под шапкой */
+.bm-bar{max-width:1100px;margin:0 auto;padding:10px 20px 0;display:flex;flex-direction:column;gap:5px}
+.bm-bar:empty{display:none}
+.bm-bar-txt{font-size:12.5px;color:var(--dim)}
+.bm-bar .prog{margin-top:0}
+
+/* кнопка «в закладки» на карточке задачи/темы */
+.bm-btn{
+  border:1px solid var(--line);background:var(--btn-bg);color:var(--dim);
+  border-radius:8px;padding:3px 10px;font-size:13px;line-height:1.4;
+  transition:.15s;flex-shrink:0;
+}
+.bm-btn:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.bm-btn.on{background:var(--acc-soft);color:var(--acc);border-color:var(--acc-line);font-weight:600}
+
+/* полоска прогресса (решено/всего) в .topic-card и .tile */
+.prog{
+  display:block;height:6px;border-radius:999px;overflow:hidden;
+  background:var(--bg2);border:1px solid var(--line);margin-top:10px;
+}
+.prog > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s ease}
+/* вариант с подписью «12/34» рядом */
+.prog-wrap{display:flex;align-items:center;gap:8px;margin-top:10px}
+.prog-wrap .prog{flex:1;margin-top:0}
+.prog-l{font-size:12px;color:var(--dim);white-space:nowrap}
+
+/* ряд фильтров на новых страницах */
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+
+/* строка статистики: число + подпись */
+.stat-row{display:flex;gap:24px;flex-wrap:wrap;margin:14px 0}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b,.stat .stat-n{font-size:22px;font-weight:800;color:var(--acc);letter-spacing:-.3px}
+.stat span,.stat .stat-l{font-size:13px;color:var(--dim)}
+
+/* страницы-описания разделов */
+.about-page{max-width:900px}
+.about-hero{padding:36px 0 10px}
+.about-hero h1{font-size:clamp(24px,3.8vw,34px);margin:0 0 8px;letter-spacing:-.3px;text-wrap:balance}
+.about-hero p{color:var(--ink2);margin:0;max-width:680px;font-size:16px}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:20px 0}
+.about-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.about-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.about-card h3{margin:0 0 6px;font-size:16px}
+.about-card p{margin:0;color:var(--ink2);font-size:14px}
+.about-list{margin:8px 0;padding-left:22px;color:var(--ink2)}
+.about-list li{margin:4px 0}
+/* «как пользоваться»: пронумерованный список */
+.howto{list-style:none;counter-reset:howto;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.howto li{
+  counter-increment:howto;position:relative;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px 12px 52px;box-shadow:var(--shadow);
+}
+.howto li::before{
+  content:counter(howto);
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;
+  background:var(--acc-soft);color:var(--acc);border:1px solid var(--acc-line);
+  font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* плавающая кнопка «наверх»: JS вешает body.scrolled при прокрутке */
+.back-top{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s ease,visibility .2s,transform .2s ease,border-color .15s,color .15s;
+}
+.back-top:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+body.scrolled .back-top{opacity:1;visibility:visible;pointer-events:auto}
+
+/* ---------- подвал ---------- */
+.foot{display:flex;flex-direction:column;gap:4px;padding:28px 0 10px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px;background:var(--btn-bg);color:var(--ink2)}
+
+/* ---------- 8. Адаптив ---------- */
+
+/* средний экран: чуть компактнее */
+@media(max-width:900px){
+  .wrap{padding:0 16px 70px}
+  .top-in{padding:10px 16px;gap:10px}
+  .hero{padding:36px 0 16px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+}
+
+/* телефон: навигация — прокручиваемая лента с маской по краям */
+@media(max-width:760px){
+  header.top{overflow:visible}
+  .top-in{flex-wrap:nowrap;padding:10px 14px;gap:10px}
+  .brand{min-width:0}
+  .brand .grade{display:none}          /* место для навигации */
+  nav.main{
+    flex:1;margin-left:0;flex-wrap:nowrap;overflow-x:auto;
+    scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    /* градиент по краям: видно, что пункты продолжаются */
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 18px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 18px),transparent 100%);
+  }
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{scroll-snap-align:start;padding:6px 10px;font-size:13.5px}
+  .theme-toggle{order:3}
+
+  .hero{padding:26px 0 12px}
+  .hero p.sub{font-size:15.5px}
+  /* кнопка «Найти» уже — иначе жмёт поле ввода */
+  .searchbox input{padding:14px 96px 14px 14px;font-size:16px}
+  .searchbox .go{padding:0 12px;font-size:14px}
+
+  /* решатель на всю ширину */
+  .solve-box{max-width:none}
+  .solve-box textarea{min-height:120px;font-size:16px}
+
   .theory{padding:16px}
   .task{padding:14px}
+  .topic-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .stat-row{gap:16px}
+
+  .back-top{right:14px;bottom:14px;width:40px;height:40px}
+}
+
+/* очень узкий экран */
+@media(max-width:480px){
+  .wrap{padding:0 12px 60px}
+  .top-in{padding:8px 12px;gap:8px}
+  .brand{font-size:15px}
+  .hero h1{font-size:24px}
+  .hints button{font-size:12.5px;padding:4px 10px}
+  .tile{padding:14px}
+  .task{padding:12px}
+  .task .t-tags{margin-left:0}
+  .solution .step{padding-left:34px}
+  .filters input[type=search]{min-width:100%}
+  .calc label{flex:1 1 40%}
+  .calc input{width:100%}
+  .back-top{right:10px;bottom:10px}
+}
+
+/* ---------- 9. Печать и reduced-motion ---------- */
+@media print{
+  /* header — в самом верху списка: правило .top-in (0,2,0) перебивает (0,1,0) */
+  header.top,.top-in,.back-top,.theme-toggle,.bm-btn,.task .t-tools,.solve-actions,.solve-ex,.hints,.searchbox{display:none}
+  html,body{background:#fff;color:#000}
+  .tile,.topic-card,.task,.theory,.formula-card,.model-card,.sres,.about-card,.howto li{
+    box-shadow:none;border-color:#ccc;break-inside:avoid;
+  }
+  a{color:#000;text-decoration:none}
+  /* решения и ответы всегда видимы на бумаге */
+  .solution[hidden]{display:block}
+}
+
+/* без анимаций, если пользователь просил */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms;
+    animation-iteration-count:1;
+    transition-duration:.01ms;
+  }
 }
