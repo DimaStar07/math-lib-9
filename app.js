@@ -167,6 +167,7 @@
       '<div class="t-tools">' +
       '<button data-act="sol" data-task="' + esc(t.id) + '">Показать решение</button>' +
       (t.answer ? '<button data-act="ans" data-task="' + esc(t.id) + '">Только ответ</button>' : '') +
+      (window.Bookmarks && window.Bookmarks.taskTools ? window.Bookmarks.taskTools(t.id) : '') +
       (topic && !opts.noTopic ? '<a class="small" style="align-self:center" href="#/topic/' + esc(topic.id) + '">тема: ' + esc(topic.title) + '</a>' : '') +
       '<a class="small" style="align-self:center;margin-left:auto" href="#/task/' + esc(t.id) + '">ссылка</a>' +
       '</div>' +
@@ -335,11 +336,14 @@
     return '<div class="crumbs"><a href="#/">Поиск</a> · ' + label + '</div>' +
       '<h2 class="sect">' + icon + ' ' + label + ' · 9 класс</h2>' +
       '<div class="topic-grid">' + D.topics.map(function (t) {
-        var cnt = TASKS.filter(function (x) { return x.topicId === t.id; }).length;
+        var ttasks = TASKS.filter(function (x) { return x.topicId === t.id; });
+        var cnt = ttasks.length;
+        var pr = (window.Bookmarks && window.Bookmarks.topicProgress) ? window.Bookmarks.topicProgress(t.id, ttasks) : null;
         return '<a class="topic-card" href="#/topic/' + esc(t.id) + '" style="color:inherit;text-decoration:none">' +
           '<h3>' + esc(t.title) + '</h3>' +
           '<p>' + rich(t.summary || '') + '</p>' +
           '<div class="meta"><span class="badge ' + (kind === 'geometry' ? 'geo' : 'alg') + '">' + cnt + ' задач</span>' + (t.formulas || []).slice(0, 3).map(function (f) { return '<span class="badge">' + esc(f.name) + '</span>'; }).join('') + '</div>' +
+          (pr && pr.total ? '<div class="t-prog"><div class="prog"><i style="width:' + pr.pct + '%"></i></div><span class="small muted">' + pr.done + '/' + pr.total + '</span></div>' : '') +
           '</a>';
       }).join('') + '</div>';
   }
@@ -356,7 +360,13 @@
       (t.summary ? '<p class="lead">' + rich(t.summary) + '</p>' : '') +
       blocks +
       '</article>' +
-      (tasks.length ? '<h2 class="sect">Задачи по теме <span class="muted small" style="font-weight:400">(' + tasks.length + ')</span></h2>' + tasks.map(function (x) { return taskCard(x, { noTopic: true }); }).join('') : '');
+      (tasks.length ? '<h2 class="sect">Задачи по теме <span class="muted small" style="font-weight:400">(' + tasks.length + ')</span></h2>' +
+        (function () {
+          var pr = (window.Bookmarks && window.Bookmarks.topicProgress) ? window.Bookmarks.topicProgress(t.id, tasks) : null;
+          if (!pr || !pr.total) return '';
+          return '<div class="t-prog"><div class="prog"><i style="width:' + pr.pct + '%"></i></div><span class="small muted">' + pr.done + '/' + pr.total + '</span></div>';
+        })() +
+        tasks.map(function (x) { return taskCard(x, { noTopic: true }); }).join('') : '');
   }
 
   function pageTask(id) {
@@ -546,6 +556,14 @@
     else if (page === 'formulas') { setNav('formulas'); html = pageFormulas(); }
     else if (page === 'models') { setNav('models'); html = pageModels(); }
     else if (page === 'solve') { setNav('solve'); html = pageSolve(); }
+    else if (page === 'section') {
+      var sid = parts[1];
+      setNav(sid === 'geometry' ? 'geometry' : (sid === 'formulas' ? 'formulas' : (sid === 'models' ? 'models' : (sid === 'solve' ? 'solve' : 'algebra'))));
+      html = window.Extra && window.Extra.pages && window.Extra.pages.section ? window.Extra.pages.section(sid) : '';
+      if (!html) { setNav('home'); html = '<p>Раздел не найден. <a href="#/">На главную</a></p>'; }
+    }
+    else if (page === 'about') { setNav('home'); html = window.Extra && window.Extra.pages ? window.Extra.pages.about() : '<p>Страница не найдена.</p>'; }
+    else if (page === 'how') { setNav('home'); html = window.Extra && window.Extra.pages ? window.Extra.pages.how() : '<p>Страница не найдена.</p>'; }
     else { setNav('home'); html = '<p>Страница не найдена. <a href="#/">На главную</a></p>'; }
     app.innerHTML = html;
     window.scrollTo(0, 0);
@@ -554,24 +572,31 @@
     if (page === 'solve') bindSolve();
     mountModels();
     typeset();
+    if (window.Bookmarks) {
+      if (window.Bookmarks.renderAll) window.Bookmarks.renderAll();
+      if (window.Bookmarks.renderBar) window.Bookmarks.renderBar();
+    }
+    if (window.Extra && window.Extra.bindPage) window.Extra.bindPage(page, parts);
   }
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b) return;
+    var act = b.getAttribute('data-act');
+    // чужие кнопки (bm/st) обрабатывает bookmarks.js, «наверх» — extra.js
+    if (act !== 'sol' && act !== 'ans') return;
     var id = b.getAttribute('data-task');
     var t = BYID[id];
     if (!t) return;
     var box = document.querySelector('[data-sol="' + id + '"]');
     if (!box) return;
-    var act = b.getAttribute('data-act');
     var open = !box.hidden && box.getAttribute('data-mode') === act;
     if (open) { box.hidden = true; box.setAttribute('data-mode', ''); b.classList.remove('on'); }
     else {
       box.innerHTML = solutionHtml(t, act === 'ans');
       box.setAttribute('data-mode', act);
       box.hidden = false;
-      b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      b.parentNode.querySelectorAll('button[data-act="sol"],button[data-act="ans"]').forEach(function (x) { x.classList.remove('on'); });
       b.classList.add('on');
       typeset();
     }
