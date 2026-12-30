@@ -1,17 +1,17 @@
 :root{
-  --bg:#fbfaf7;
-  --bg2:#f3f0ea;
-  --card:#ffffff;
-  --line:#e4dfd4;
-  --ink:#1f2933;
-  --ink2:#4a5563;
-  --dim:#7b8794;
-  --acc:#1f6feb;
-  --acc-soft:#e8f0fe;
-  --warm:#c2410c;
-  --warm-soft:#fdeee6;
-  --ok:#1a7f5a;
-  --ok-soft:#e6f5ee;
+  --bg:#0a0e1a;
+  --bg2:#141b2d;
+  --card:#141b2d;
+  --line:#334155;
+  --ink:#e2e8f0;
+  --ink2:#94a3b8;
+  --dim:#64748b;
+  --acc:#3b82f6;
+  --acc-soft:#1e3a5f;
+  --warm:#f59e0b;
+  --warm-soft:#78350f;
+  --ok:#4ade80;
+  --ok-soft:#14532d;
   --shadow:0 6px 24px rgba(31,41,51,.07);
   --r:14px;
 }
@@ -33,7 +33,7 @@ input,textarea,select{font:inherit}
 header.top{
   position:sticky;top:0;z-index:50;
   backdrop-filter:blur(14px);
-  background:rgba(251,250,247,.88);
+  background:rgba(10,14,26,.88);
   border-bottom:1px solid var(--line);
 }
 .top-in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
@@ -134,7 +134,7 @@ h3.sub{font-size:17px;margin:26px 0 10px}
 .formula-card .why{color:var(--ink2);font-size:14.5px}
 .calc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:flex-end}
 .calc label{display:flex;flex-direction:column;font-size:12.5px;color:var(--dim);gap:2px}
-.calc input{width:96px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff}
+.calc input{width:96px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#141b2d}
 .calc .res{font-weight:700;color:var(--acc);padding:4px 0;min-width:90px}
 
 .model-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
@@ -173,7 +173,7 @@ h3.sub{font-size:17px;margin:26px 0 10px}
 .solve-cap code{background:var(--bg2);border-radius:5px;padding:1px 6px}
 
 .foot{display:flex;flex-direction:column;gap:4px;padding:28px 0 10px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);margin-top:50px}
-kbd{border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;background:#fff}
+kbd{border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;background:#141b2d}
 
 @media(max-width:700px){
   .hero{padding-top:26px}
