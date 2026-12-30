@@ -15,36 +15,34 @@
 
 /* ---------- 1. Палитры ---------- */
 :root{
-  color-scheme:light;
-  /* светлая (базовая) */
-  --bg:#fbfaf7;
-  --bg2:#f3f0ea;
-  --card:#ffffff;
-  --card2:#f7f5f0;
-  --line:#e4dfd4;
-  --ink:#1f2933;
-  --ink2:#4a5563;
-  --dim:#7b8794;
-  --acc:#1f6feb;
-  --acc2:#1a5fd0;
-  --acc-soft:#e8f0fe;
-  --acc-line:#cfdffb;
-  --acc-ring:rgba(31,111,235,.12);
-  --warm:#c2410c;
-  --warm-soft:#fdeee6;
-  --warm-line:#f6d3c2;
-  --ok:#1a7f5a;
-  --ok-soft:#e6f5ee;
-  --ok-line:#bfe3d1;
-  --bad:#b91c1c;
-  --bad-soft:#fdecec;
-  --bad-line:#f5c2c2;
+  color-scheme:dark;
+  --bg:#0a0e1a;
+  --bg2:#141b2d;
+  --card:#141b2d;
+  --card2:#1a2338;
+  --line:#334155;
+  --ink:#e2e8f0;
+  --ink2:#94a3b8;
+  --dim:#64748b;
+  --acc:#3b82f6;
+  --acc2:#60a5fa;
+  --acc-soft:#1e3a5f;
+  --acc-line:#2d4a6f;
+  --acc-ring:rgba(59,130,246,.15);
+  --warm:#f59e0b;
+  --warm-soft:#78350f;
+  --warm-line:#92400e;
+  --ok:#4ade80;
+  --ok-soft:#14532d;
+  --ok-line:#166534;
+  --bad:#f87171;
+  --bad-soft:#7f1d1d;
+  --bad-line:#991b1b;
   --mark:#ffe9a8;
-  --hdr-bg:rgba(251,250,247,.88);
+  --hdr-bg:rgba(10,14,26,.88);
   --btn-bg:var(--card);
-  --shadow:0 1px 2px rgba(31,41,51,.05),0 8px 24px rgba(31,41,51,.08);
-  --shadow-h:0 2px 4px rgba(31,41,51,.06),0 14px 32px rgba(31,41,51,.12);
-  /* цвет текста на акцентной кнопке */
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 8px 24px rgba(0,0,0,.3);
+  --shadow-h:0 2px 4px rgba(0,0,0,.25),0 14px 32px rgba(0,0,0,.4);
   --btn-fg:#fff;
   --r:14px;
 }
